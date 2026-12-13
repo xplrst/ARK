@@ -239,40 +239,44 @@ $$\rho_{\text{reason}} = \begin{cases}
 ### 5.3 Pre-Flight Option Estimator & Rework-Risk Expected Value
 
 **Intuition:** Before running expensive multi-file edits, ARK estimates expected token consumption for competing plans (Option A / B / C) by adding a rework risk buffer $R_{\text{buf}}$ so fragile "quick hacks" that trigger retry loops are penalized fairly.
+
+**1. Content-Profile Character-to-Token Divisor**
+
 ```math
-$$
 \delta(\text{profile}) = \begin{cases}
 3.8, & \text{if } \text{profile} = \text{markdown} \\
 3.2, & \text{if } \text{profile} = \text{code} \\
 3.1, & \text{if } \text{profile} = \text{json\_xml}
-\text{} \\
 \end{cases}
-$$
 ```
+
+**2. Base & Framing-Adjusted Input Tokens**
+
 ```math
-\text{}
-
-I_{\text{base}} = \sum_{s \in \mathcal{S}_{\text{ctx}}} \left\lceil \frac{\text{chars}(s)}{\delta(\text{profile}(s))} \right\rceil + \sum_{k \in \mathcal{S}_{\text{sel}}} w_k, \qquad I_{\text{tot}} = I_{\text{base}} + \text{round}\left(\alpha \cdot I_{\text{base}}\right)
-
+I_{\text{base}} = \sum_{s \in \mathcal{S}_{\text{ctx}}} \left\lceil \frac{\text{chars}(s)}{\delta(\text{profile}(s))} \right\rceil + \sum_{k \in \mathcal{S}_{\text{sel}}} w_k
 ```
-```math
-$$
-\text{}
 
-R_{\text{buf}} = \text{round}\left( P_{\text{rework}} \cdot \left( 2200 + 0.35 \cdot I_{\text{tot}} \right) \right), \qquad E[T_{\text{opt}}] = I_{\text{tot}} + \text{round}\left(\gamma \cdot O_{\text{band}}\right) + R_{\text{buf}}
-$$
+```math
+I_{\text{tot}} = I_{\text{base}} + \text{round}\!\left(\alpha \cdot I_{\text{base}}\right)
 ```
-```math
-$$
-\text{}
-\text{}
-\text{}
 
-\varepsilon\_{\text{cal}} = \begin{cases}
-\dfrac{T_{\text{obs}} - E[T_{\text{opt}}]}{E[T_{\text{opt}}]} \times 100\text{\%}, & \text{if } E[T_{\text{opt}}] > 0 \;\land\; T_{\text{obs}} \neq \text{null} \\
+**3. Rework Risk Buffer & Expected Total Option Tokens**
+
+```math
+R_{\text{buf}} = \text{round}\!\left( P_{\text{rework}} \cdot \left( 2200 + 0.35 \cdot I_{\text{tot}} \right) \right)
+```
+
+```math
+E[T_{\text{opt}}] = I_{\text{tot}} + \text{round}\!\left(\gamma \cdot O_{\text{band}}\right) + R_{\text{buf}}
+```
+
+**4. Post-Run Calibration Drift Error**
+
+```math
+\varepsilon_{\text{cal}} = \begin{cases}
+\dfrac{T_{\text{obs}} - E[T_{\text{opt}}]}{E[T_{\text{opt}}]} \times 100\%, & \text{if } E[T_{\text{opt}}] > 0 \;\land\; T_{\text{obs}} \neq \text{null} \\
 \text{null}, & \text{otherwise}
 \end{cases}
-$$
 ```
 
 **Symbol & Unit Legend:**
