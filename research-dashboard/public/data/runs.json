@@ -1,0 +1,1578 @@
+[
+  {
+    "trace_id": "trace_20261210_modular_refactor_01",
+    "timestamp": "2026-12-10T12:15:07-08:00",
+    "experiment_cohort": "routing_ablation_v1",
+    "prompt_hash": "8f4e2a9c1b7d0e5a3f6c2b8d9e1a4f7c0b3d6e9a2c5f8b1d4e7a0c3f6b9d2e5a",
+    "routing_evaluation": {
+      "markup_format": "markdown",
+      "selected_route_tier": "route_2",
+      "telemetry_enabled": true
+    },
+    "routing_phase_tokens": null,
+    "execution_phase_tokens": null,
+    "grand_total_tokens": null,
+    "routing_overhead_pct": null,
+    "tokens_saved_vs_max_route": null,
+    "evaluated_candidates": {
+      "personas": [
+        {
+          "persona_id": "persona_1_systems_architect",
+          "selected": true,
+          "match_score": 0.97,
+          "rejection_reason": null
+        },
+        {
+          "persona_id": "persona_4_m3_seo_lighthouse",
+          "selected": true,
+          "match_score": 0.95,
+          "rejection_reason": null
+        },
+        {
+          "persona_id": "persona_5_spark_security_guard",
+          "selected": true,
+          "match_score": 0.93,
+          "rejection_reason": null
+        },
+        {
+          "persona_id": "persona_2_ai_systems",
+          "selected": false,
+          "match_score": 0.58,
+          "rejection_reason": "Deferred to future case-study authoring batch; scaffolding only"
+        },
+        {
+          "persona_id": "research_assistant",
+          "selected": false,
+          "match_score": 0.54,
+          "rejection_reason": "No empirical ablation dataset execution requested in this turn"
+        },
+        {
+          "persona_id": "persona_3_career_copywriter",
+          "selected": false,
+          "match_score": 0.32,
+          "rejection_reason": "Zero UI/copy changes constraint active"
+        }
+      ],
+      "skills": [
+        {
+          "skill_id": "nextjs-static-export-hosting",
+          "skill_path": "skills/personal_site/nextjs-static-export-hosting/SKILL.md",
+          "selected": true,
+          "match_score": 0.98,
+          "rejection_reason": null,
+          "token_weight": 546,
+          "skill_sha256": "11c11a114854"
+        },
+        {
+          "skill_id": "spa-to-static-route-architecture",
+          "skill_path": "skills/personal_site/spa-to-static-route-architecture/skill_spa_to_static_route_architecture.md",
+          "selected": true,
+          "match_score": 0.96,
+          "rejection_reason": null,
+          "token_weight": 330,
+          "skill_sha256": "b1a3052af959"
+        },
+        {
+          "skill_id": "m3-theme-token-bridge",
+          "skill_path": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+          "selected": true,
+          "match_score": 0.95,
+          "rejection_reason": null,
+          "token_weight": 287,
+          "skill_sha256": "b236e78f3ff0"
+        },
+        {
+          "skill_id": "seo-geo-structured-data",
+          "skill_path": "skills/personal_site/seo-geo-structured-data/SKILL.md",
+          "selected": true,
+          "match_score": 0.92,
+          "rejection_reason": null,
+          "token_weight": 315,
+          "skill_sha256": "5ffe234a406a"
+        },
+        {
+          "skill_id": "lighthouse-100-performance",
+          "skill_path": "skills/personal_site/lighthouse-100/SKILL.md",
+          "selected": true,
+          "match_score": 0.92,
+          "rejection_reason": null,
+          "token_weight": 287,
+          "skill_sha256": "b6906f5f148c"
+        },
+        {
+          "skill_id": "npm-dependency-hygiene",
+          "skill_path": "skills/personal_site/npm-dependency-hygiene/SKILL.md",
+          "selected": true,
+          "match_score": 0.9,
+          "rejection_reason": null,
+          "token_weight": 219,
+          "skill_sha256": "8e8b1bec72a6"
+        },
+        {
+          "skill_id": "spark-quota-guard",
+          "skill_path": "skills/personal_site/spark-quota-guard/SKILL.md",
+          "selected": true,
+          "match_score": 0.9,
+          "rejection_reason": null,
+          "token_weight": 273,
+          "skill_sha256": "472d147e694e"
+        }
+      ]
+    },
+    "project_tag": "personal-site"
+  },
+  {
+    "trace_id": "trace_20261210_demo_decouple_02",
+    "timestamp": "2026-12-10T14:12:13-08:00",
+    "experiment_cohort": "routing_ablation_v1",
+    "prompt_hash": "c3d91b74e20f6a8d51b4c9e73f0a28d64e19b5c7a2d8f0e3b6c4a1d9e7f2b5c8",
+    "routing_evaluation": {
+      "markup_format": "markdown",
+      "selected_route_tier": "route_2",
+      "telemetry_enabled": true
+    },
+    "routing_phase_tokens": null,
+    "execution_phase_tokens": null,
+    "grand_total_tokens": null,
+    "routing_overhead_pct": null,
+    "tokens_saved_vs_max_route": null,
+    "evaluated_candidates": {
+      "personas": [
+        {
+          "persona_id": "persona_1_systems_architect",
+          "selected": true,
+          "match_score": 0.96,
+          "rejection_reason": null
+        },
+        {
+          "persona_id": "persona_4_m3_seo_lighthouse",
+          "selected": true,
+          "match_score": 0.94,
+          "rejection_reason": null
+        },
+        {
+          "persona_id": "persona_5_spark_security_guard",
+          "selected": true,
+          "match_score": 0.91,
+          "rejection_reason": null
+        },
+        {
+          "persona_id": "persona_2_ai_systems",
+          "selected": false,
+          "match_score": 0.42,
+          "rejection_reason": "No AI pipeline modification requested"
+        },
+        {
+          "persona_id": "research_assistant",
+          "selected": false,
+          "match_score": 0.35,
+          "rejection_reason": "No empirical ablation table requested"
+        },
+        {
+          "persona_id": "persona_3_career_copywriter",
+          "selected": false,
+          "match_score": 0.28,
+          "rejection_reason": "Exact copy and Overview URLs supplied by user"
+        }
+      ],
+      "skills": [
+        {
+          "skill_id": "spa-to-static-route-architecture",
+          "skill_path": "skills/personal_site/spa-to-static-route-architecture/skill_spa_to_static_route_architecture.md",
+          "selected": true,
+          "match_score": 0.97,
+          "rejection_reason": null,
+          "token_weight": 330,
+          "skill_sha256": "b1a3052af959"
+        },
+        {
+          "skill_id": "m3-theme-token-bridge",
+          "skill_path": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+          "selected": true,
+          "match_score": 0.95,
+          "rejection_reason": null,
+          "token_weight": 287,
+          "skill_sha256": "b236e78f3ff0"
+        },
+        {
+          "skill_id": "lighthouse-100-performance",
+          "skill_path": "skills/personal_site/lighthouse-100/SKILL.md",
+          "selected": true,
+          "match_score": 0.92,
+          "rejection_reason": null,
+          "token_weight": 287,
+          "skill_sha256": "b6906f5f148c"
+        },
+        {
+          "skill_id": "zero-error-nextjs-firebase-build",
+          "skill_path": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+          "selected": true,
+          "match_score": 0.91,
+          "rejection_reason": null,
+          "token_weight": 393,
+          "skill_sha256": "069fb590049b"
+        }
+      ]
+    },
+    "project_tag": "personal-site"
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261210_research_dashboard_03",
+    "timestamp": "2026-12-10T15:35:00-08:00",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_3",
+    "selected_persona": "Data_Visualization_Engineer",
+    "selected_skill_path": "skills/research-dashboard/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "a17e9f34c082d5b6e41c7a938f052d4b6e18c3a7f902d4e8b5c1a6f3d7e904b2",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "Portability_Architect",
+        "match_score": 0.98,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Data_Visualization_Engineer",
+        "match_score": 0.97,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Research_Assistant",
+        "match_score": 0.91,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_1_systems_architect",
+        "match_score": 0.89,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_3_career_copywriter",
+        "match_score": 0.24,
+        "selected": false,
+        "rejection_reason": "Zero UI changes constraint on primary site"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/telemetry-portability/SKILL.md",
+        "skill_path": "skills/telemetry-portability/SKILL.md",
+        "token_weight": 2244,
+        "match_score": 0.98,
+        "selected": true,
+        "skill_sha256": "a9e191980d03"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/research-dashboard/SKILL.md",
+        "skill_path": "skills/research-dashboard/SKILL.md",
+        "token_weight": 2656,
+        "match_score": 0.97,
+        "selected": true,
+        "skill_sha256": "f60ca9fcee2a"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/research/skill_pruning_auditor/SKILL.md",
+        "skill_path": "skills/research/skill_pruning_auditor/SKILL.md",
+        "token_weight": 523,
+        "match_score": 0.88,
+        "selected": true,
+        "skill_sha256": "3ba321945483"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/research/manuscript_table_synthesizer/SKILL.md",
+        "skill_path": "skills/research/manuscript_table_synthesizer/SKILL.md",
+        "token_weight": 468,
+        "match_score": 0.86,
+        "selected": true,
+        "skill_sha256": "bcfb8c10400a"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/career-coach-narrative-framing/SKILL.md",
+        "skill_path": "skills/personal_site/career-coach-narrative-framing/SKILL.md",
+        "token_weight": 274,
+        "match_score": 0.18,
+        "selected": false,
+        "rejection_reason": "Decoupled telemetry dashboard scope; narrative copy unchanged",
+        "skill_sha256": "a2f08b466819"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "pre_flight_estimate": 8850,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261210_skill_sync_pipeline_04",
+    "timestamp": "2026-12-10T23:57:34.714Z",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_2",
+    "selected_persona": "Portability_Architect",
+    "selected_skill_path": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "af4b70bca960f5689804c03a954b0e4e44d4d37d09aef308fab805c29366ed7d",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "Portability_Architect",
+        "match_score": 0.97,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "skill_path": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "token_weight": 393,
+        "skill_sha256": "069fb590049b",
+        "match_score": 0.97,
+        "selected": true
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "pre_flight_estimate": 1489,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261210_ml_research_audit_05",
+    "timestamp": "2026-12-11T00:17:47.618Z",
+    "mode": "RESEARCH_EVAL_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_3",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "Research_Assistant",
+    "selected_skill_path": "skills/research/routing_ablation_analyzer/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "bea967220c412811c0685b94038de681c2747753ac6dff6728c4d4639295b908",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "Research_Assistant",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Portability_Architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Data_Visualization_Engineer",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_3_career_copywriter",
+        "match_score": 0.18,
+        "selected": false,
+        "rejection_reason": "Read-only ML research audit; no UI copy mutations"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/research/routing_ablation_analyzer/SKILL.md",
+        "skill_path": "skills/research/routing_ablation_analyzer/SKILL.md",
+        "token_weight": 485,
+        "skill_sha256": "b07addf39c85",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/research/skill_pruning_auditor/SKILL.md",
+        "skill_path": "skills/research/skill_pruning_auditor/SKILL.md",
+        "token_weight": 523,
+        "skill_sha256": "3ba321945483",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/research/manuscript_table_synthesizer/SKILL.md",
+        "skill_path": "skills/research/manuscript_table_synthesizer/SKILL.md",
+        "token_weight": 468,
+        "skill_sha256": "bcfb8c10400a",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/career-coach-narrative-framing/SKILL.md",
+        "skill_path": "skills/personal_site/career-coach-narrative-framing/SKILL.md",
+        "token_weight": 274,
+        "skill_sha256": "a2f08b466819",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "Not triggered by telemetry & reasoning-cost audit"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 6420,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261210_option_b_reasoning_cost_06",
+    "timestamp": "2026-12-11T00:17:48.046Z",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_3",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "Portability_Architect",
+    "selected_skill_path": "skills/telemetry-portability/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "0aba3ad0f9250cb1b11b122b48000e349f0269d66990df24f808a05fdd47cc8b",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "Portability_Architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Data_Visualization_Engineer",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Research_Assistant",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_3_career_copywriter",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "Zero UI changes on primary portfolio site"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/telemetry-portability/SKILL.md",
+        "skill_path": "skills/telemetry-portability/SKILL.md",
+        "token_weight": 2244,
+        "skill_sha256": "a9e191980d03",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/research-dashboard/SKILL.md",
+        "skill_path": "skills/research-dashboard/SKILL.md",
+        "token_weight": 2656,
+        "skill_sha256": "f60ca9fcee2a",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/research/routing_ablation_analyzer/SKILL.md",
+        "skill_path": "skills/research/routing_ablation_analyzer/SKILL.md",
+        "token_weight": 485,
+        "skill_sha256": "b07addf39c85",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/technical-recruiter-scannability/SKILL.md",
+        "skill_path": "skills/personal_site/technical-recruiter-scannability/SKILL.md",
+        "token_weight": 251,
+        "skill_sha256": "88157daa357b",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "Case-study narrative formatting deferred"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 11400,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261210_runs_sync_audit_07",
+    "timestamp": "2026-12-11T00:28:08.709Z",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_2",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "Portability_Architect",
+    "selected_skill_path": "skills/telemetry-portability/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "ceef69f92127d56478644829ceeb0d73155bd5c550c559140256a338a12180a1",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "Portability_Architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Research_Assistant",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_3_career_copywriter",
+        "match_score": 0.18,
+        "selected": false,
+        "rejection_reason": "Telemetry pipeline audit; zero UI copy changes"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/telemetry-portability/SKILL.md",
+        "skill_path": "skills/telemetry-portability/SKILL.md",
+        "token_weight": 2244,
+        "skill_sha256": "a9e191980d03",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/research/routing_ablation_analyzer/SKILL.md",
+        "skill_path": "skills/research/routing_ablation_analyzer/SKILL.md",
+        "token_weight": 485,
+        "skill_sha256": "b07addf39c85",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/career-coach-narrative-framing/SKILL.md",
+        "skill_path": "skills/personal_site/career-coach-narrative-framing/SKILL.md",
+        "token_weight": 274,
+        "skill_sha256": "a2f08b466819",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "Telemetry sync audit only; no portfolio copy edits"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 5120,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261210_live_runs_fallback_08",
+    "timestamp": "2026-12-11T00:39:49.842Z",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_2",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "Data_Visualization_Engineer",
+    "selected_skill_path": "skills/research-dashboard/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "5c82f527671689180bf826ded466feaef43247fcaebfc4711733b7f2454a7994",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "Data_Visualization_Engineer",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Portability_Architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_3_career_copywriter",
+        "match_score": 0.19,
+        "selected": false,
+        "rejection_reason": "Dashboard data-loading bugfix; zero portfolio copy changes"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/research-dashboard/SKILL.md",
+        "skill_path": "skills/research-dashboard/SKILL.md",
+        "token_weight": 2656,
+        "skill_sha256": "f60ca9fcee2a",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/telemetry-portability/SKILL.md",
+        "skill_path": "skills/telemetry-portability/SKILL.md",
+        "token_weight": 2244,
+        "skill_sha256": "a9e191980d03",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/career-coach-narrative-framing/SKILL.md",
+        "skill_path": "skills/personal_site/career-coach-narrative-framing/SKILL.md",
+        "token_weight": 274,
+        "skill_sha256": "a2f08b466819",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "Telemetry dashboard bugfix only"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 5900,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261211_typography_tokens_09",
+    "timestamp": "2026-12-11T20:22:42.951Z",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_2",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "persona_4_m3_seo_lighthouse",
+    "selected_skill_path": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "2325e442bb6bfc4abfd6d572bbfcbdd1a4e52e168046ca248f1bb24d78b4914e",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "persona_4_m3_seo_lighthouse",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_1_systems_architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_3_career_copywriter",
+        "match_score": 0.2,
+        "selected": false,
+        "rejection_reason": "Centralized typography token refactoring with zero copy edits"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+        "skill_path": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+        "token_weight": 287,
+        "skill_sha256": "b236e78f3ff0",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "skill_path": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "token_weight": 393,
+        "skill_sha256": "069fb590049b",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/career-coach-narrative-framing/SKILL.md",
+        "skill_path": "skills/personal_site/career-coach-narrative-framing/SKILL.md",
+        "token_weight": 274,
+        "skill_sha256": "a2f08b466819",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "Typography token architecture only with no copy changes"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 4850,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261211_firebase_hosting_ready_10",
+    "timestamp": "2026-12-11T20:59:07.642Z",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_2",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "persona_1_systems_architect",
+    "selected_skill_path": "skills/personal_site/spark-quota-guard/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "d9bb8d2f4d3bfebd5676e8530617fceb686386d943e8cf9103de32588e716383",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "persona_1_systems_architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_4_m3_seo_lighthouse",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_3_career_copywriter",
+        "match_score": 0.18,
+        "selected": false,
+        "rejection_reason": "Firebase Hosting CLI config and dependency modernization only"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/spark-quota-guard/SKILL.md",
+        "skill_path": "skills/personal_site/spark-quota-guard/SKILL.md",
+        "token_weight": 273,
+        "skill_sha256": "472d147e694e",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "skill_path": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "token_weight": 393,
+        "skill_sha256": "069fb590049b",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+        "skill_path": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+        "token_weight": 287,
+        "skill_sha256": "b236e78f3ff0",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "No UI or M3 token changes requested"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 5120,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261211_warning_audit_11",
+    "timestamp": "2026-12-11T22:22:16.543Z",
+    "mode": "DEFAULT_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_1",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "persona_1_systems_architect",
+    "selected_skill_path": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "d398e78642d3ded7f200c211c6dbb4b79ae030c5118ec84931c582329eb7bf35",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "persona_1_systems_architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_3_career_copywriter",
+        "match_score": 0.1,
+        "selected": false,
+        "rejection_reason": "Read-only build warning and dependency investigation"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "skill_path": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "token_weight": 393,
+        "skill_sha256": "069fb590049b",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+        "skill_path": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+        "token_weight": 287,
+        "skill_sha256": "b236e78f3ff0",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "No UI or design token changes"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 2600,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261211_favicon_portrait_plan_12",
+    "timestamp": "2026-12-11T22:31:05.227Z",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_2",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "persona_4_m3_seo_lighthouse",
+    "selected_skill_path": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "bbe7d2fd40f749640c59d7b9c9448a1ac42e9208ececfe0c69e7062eb894e2ac",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "persona_4_m3_seo_lighthouse",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_1_systems_architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_3_career_copywriter",
+        "match_score": 0.15,
+        "selected": false,
+        "rejection_reason": "Technical icon and image-delivery root-cause review"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+        "skill_path": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+        "token_weight": 287,
+        "skill_sha256": "b236e78f3ff0",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "skill_path": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "token_weight": 393,
+        "skill_sha256": "069fb590049b",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/spark-quota-guard/SKILL.md",
+        "skill_path": "skills/personal_site/spark-quota-guard/SKILL.md",
+        "token_weight": 273,
+        "skill_sha256": "472d147e694e",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "Asset delivery plan only; zero Firebase compute added"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 3150,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261211_portrait_favicon_13",
+    "timestamp": "2026-12-11T22:37:19.674Z",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_2",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "persona_4_m3_seo_lighthouse",
+    "selected_skill_path": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "3d7f2bb9440be701d6c4e92c9ed6360dcc7061f856bd7aeaab7aa46fb2ea2f80",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "persona_4_m3_seo_lighthouse",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_1_systems_architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_3_career_copywriter",
+        "match_score": 0.12,
+        "selected": false,
+        "rejection_reason": "Portrait asset localization and favicon generation only"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+        "skill_path": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+        "token_weight": 287,
+        "skill_sha256": "b236e78f3ff0",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "skill_path": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "token_weight": 393,
+        "skill_sha256": "069fb590049b",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/spark-quota-guard/SKILL.md",
+        "skill_path": "skills/personal_site/spark-quota-guard/SKILL.md",
+        "token_weight": 273,
+        "skill_sha256": "472d147e694e",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "Static local image and icon assets only"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 3650,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261211_favicon_colors_14",
+    "timestamp": "2026-12-11T22:44:15.234Z",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_1",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "persona_4_m3_seo_lighthouse",
+    "selected_skill_path": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "a59add791863e3847fa4f694fb74642de7986970ea1e7fc81aaa2ab756d69285",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "persona_4_m3_seo_lighthouse",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_1_systems_architect",
+        "match_score": 0.2,
+        "selected": false,
+        "rejection_reason": "Simple color token update on SVG, ICO, and Apple icon"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+        "skill_path": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+        "token_weight": 287,
+        "skill_sha256": "b236e78f3ff0",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "skill_path": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "token_weight": 393,
+        "skill_sha256": "069fb590049b",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "Icon color update only"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 2200,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261211_arcade_mobile_plan_15",
+    "timestamp": "2026-12-11T23:57:34.438Z",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_2",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "persona_4_m3_seo_lighthouse",
+    "selected_skill_path": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "0f31cef88ab7955e648cae752d56cf63368578b6551f91ac6ace34895524e29f",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "persona_4_m3_seo_lighthouse",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_1_systems_architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_3_career_copywriter",
+        "match_score": 0.12,
+        "selected": false,
+        "rejection_reason": "Mobile canvas pointer architecture and ergonomics plan only"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+        "skill_path": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+        "token_weight": 287,
+        "skill_sha256": "b236e78f3ff0",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "skill_path": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "token_weight": 393,
+        "skill_sha256": "069fb590049b",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/spark-quota-guard/SKILL.md",
+        "skill_path": "skills/personal_site/spark-quota-guard/SKILL.md",
+        "token_weight": 273,
+        "skill_sha256": "472d147e694e",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "Client-side canvas interaction plan only; zero backend or Firestore changes"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 3950,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261211_arcade_mobile_touch_16",
+    "timestamp": "2026-12-12T03:48:17.761Z",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_2",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "persona_4_m3_seo_lighthouse",
+    "selected_skill_path": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "fe303b4f8ee84d265911bb4ddb44ea418cc167fe66935149e498f94545fcb613",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "persona_4_m3_seo_lighthouse",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_1_systems_architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_3_career_copywriter",
+        "match_score": 0.12,
+        "selected": false,
+        "rejection_reason": "Mobile canvas pointer controls implementation"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+        "skill_path": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+        "token_weight": 287,
+        "skill_sha256": "b236e78f3ff0",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "skill_path": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "token_weight": 393,
+        "skill_sha256": "069fb590049b",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/spark-quota-guard/SKILL.md",
+        "skill_path": "skills/personal_site/spark-quota-guard/SKILL.md",
+        "token_weight": 273,
+        "skill_sha256": "472d147e694e",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "Client-side canvas interaction only"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 5400,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261212_restart_verify_17",
+    "timestamp": "2026-12-12T18:52:04.177Z",
+    "mode": "DEFAULT_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_2",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "persona_1_systems_architect",
+    "selected_skill_path": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "0e89579032b30c5468a8940fbb3898c1256f9312447cfcc2e85d557e851d0d4e",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "persona_1_systems_architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_4_m3_seo_lighthouse",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_3_career_copywriter",
+        "match_score": 0.1,
+        "selected": false,
+        "rejection_reason": "Build verification and server restart audit"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "skill_path": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "token_weight": 393,
+        "skill_sha256": "069fb590049b",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/spark-quota-guard/SKILL.md",
+        "skill_path": "skills/personal_site/spark-quota-guard/SKILL.md",
+        "token_weight": 273,
+        "skill_sha256": "472d147e694e",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+        "skill_path": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+        "token_weight": 287,
+        "skill_sha256": "b236e78f3ff0",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "No design token changes"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 3200,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261212_dev_origins_fix_18",
+    "timestamp": "2026-12-12T19:04:37.740Z",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_2",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "persona_1_systems_architect",
+    "selected_skill_path": "skills/personal_site/nextjs-dev-preview-origins/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "2b6d3c138552de58ae8333b7584e3b6e8db192756f56f3a0ef9afeb266422611",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "persona_1_systems_architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_5_spark_guard",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_3_career_copywriter",
+        "match_score": 0.1,
+        "selected": false,
+        "rejection_reason": "Next.js dev origin config and skill governance only"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/nextjs-dev-preview-origins/SKILL.md",
+        "skill_path": "skills/personal_site/nextjs-dev-preview-origins/SKILL.md",
+        "match_score": 0.96,
+        "selected": true,
+        "token_weight": 747,
+        "skill_sha256": "22f08720a007"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/nextjs-static-export-hosting/SKILL.md",
+        "skill_path": "skills/personal_site/nextjs-static-export-hosting/SKILL.md",
+        "token_weight": 546,
+        "skill_sha256": "11c11a114854",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "skill_path": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "token_weight": 393,
+        "skill_sha256": "069fb590049b",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+        "skill_path": "skills/personal_site/m3-theme-token-bridge/SKILL.md",
+        "token_weight": 287,
+        "skill_sha256": "b236e78f3ff0",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "No design token or visual changes"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 2462,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261213_ark_portable_kit_19",
+    "timestamp": "2026-12-13T15:03:51.005Z",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_3",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "Portability_Architect",
+    "selected_skill_path": "skills/telemetry-portability/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "04d2609eb9aa86db568263eba8da69e4b26acaf3b53e9b8f327353592a0d3ecd",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "Portability_Architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Data_Visualization_Engineer",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_1_systems_architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "persona_3_career_copywriter",
+        "match_score": 0.12,
+        "selected": false,
+        "rejection_reason": "Cross-repo ARK packaging and standalone Vite dashboard upgrade"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/telemetry-portability/SKILL.md",
+        "skill_path": "skills/telemetry-portability/SKILL.md",
+        "token_weight": 2244,
+        "skill_sha256": "a9e191980d03",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/research-dashboard/SKILL.md",
+        "skill_path": "skills/research-dashboard/SKILL.md",
+        "token_weight": 2656,
+        "skill_sha256": "f60ca9fcee2a",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "skill_path": "skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md",
+        "token_weight": 393,
+        "skill_sha256": "069fb590049b",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/personal_site/spark-quota-guard/SKILL.md",
+        "skill_path": "skills/personal_site/spark-quota-guard/SKILL.md",
+        "token_weight": 273,
+        "skill_sha256": "472d147e694e",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "Static export and standalone bundle with zero server runtime"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 6693,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  }
+]

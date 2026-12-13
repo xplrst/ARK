@@ -1,0 +1,136 @@
+<!doctype html>
+<!--
+  [ARK EXAMPLE: templates/integration-examples/vanilla-js-mount.html]
+  Zero-framework Vanilla JS / static HTML example showing TWO ways to use ARK without Next.js or React:
+    1. Serve `agentic-research-kit/dist/` directly (or embed via <iframe>) at `/research/dashboard`.
+    2. Emit compatible v1.0 `RoutingRunRecord` traces from pure browser JavaScript using Web Crypto SHA-256
+       and download a portable `runs.json` file ready to drop into `agentic-research-kit/data/imports/`.
+-->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vanilla JS ARK Host &amp; Telemetry Emitter Example</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #131314;
+        color: #e3e3e3;
+      }
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 20px;
+        border-bottom: 1px solid #444746;
+        background: #1e1f20;
+      }
+      button {
+        background: #a8c7fa;
+        color: #062e6f;
+        border: 0;
+        border-radius: 8px;
+        padding: 8px 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      iframe {
+        display: block;
+        width: 100%;
+        height: calc(100vh - 60px);
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="bar">
+      <strong>Vanilla JS Host · Agentic Research Kit (ARK)</strong>
+      <div>
+        <button id="emit-btn" type="button">Record Sample Run &amp; Download runs.json</button>
+      </div>
+    </header>
+
+    <!-- Mount compiled ARK bundle directly via relative path -->
+    <iframe src="../dist/index.html" title="Agentic Research Kit Dashboard"></iframe>
+
+    <script type="module">
+      const LOCAL_STORAGE_KEY = 'ark_vanilla_runs_v1';
+
+      async function sha256Hex(input) {
+        const bytes = new TextEncoder().encode(input);
+        const digest = await crypto.subtle.digest('SHA-256', bytes);
+        return Array.from(new Uint8Array(digest))
+          .map((b) => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+
+      /**
+       * Creates a canonical RoutingRunRecord v1.0 trace in pure Vanilla JS (zero dependencies)
+       * that is 100% compatible with central ARK `runs.json` / `runs.jsonl`.
+       */
+      async function createPortableTrace({
+        projectTag,
+        promptText,
+        persona,
+        skillPath,
+        tier = 'route_2',
+        arch = 'skill_md',
+      }) {
+        const now = new Date().toISOString();
+        return {
+          schema_version: '1.0',
+          run_id: `trace_${now.replace(/[-:T.Z]/g, '').slice(0, 14)}_${Math.random().toString(16).slice(2, 6)}`,
+          timestamp: now,
+          mode: 'CODE_AND_ARCHITECTURE_MODE',
+          architecture: arch,
+          route_tier: tier,
+          model_id: 'gemini-2.5-flash',
+          selected_persona: persona,
+          selected_skill_path: skillPath,
+          experiment_cohort: 'routing_ablation_v1',
+          project_tag: projectTag,
+          prompt_hash: await sha256Hex(promptText),
+          candidates_evaluated: [
+            { kind: 'persona', name: persona, match_score: 0.96, selected: true },
+            { kind: 'skill', name: skillPath, match_score: 0.95, selected: true },
+          ],
+          tokens: {
+            input: null,
+            output: null,
+            thoughts: null,
+            cached: null,
+            total: null,
+            pre_flight_estimate: 2400,
+            telemetry_status: 'pending',
+          },
+          kill_switch: { enabled: true, triggered: false },
+          latency_ms: null,
+        };
+      }
+
+      document.getElementById('emit-btn')?.addEventListener('click', async () => {
+        const existing = JSON.parse(localStorage.getItem(LOCAL_STORAGE_KEY) ?? '[]');
+        const trace = await createPortableTrace({
+          projectTag: 'xplrst-design-md',
+          promptText: 'Vanilla JS Design Token contrast export',
+          persona: 'Design_Token_Specialist',
+          skillPath: 'skills/design-tokens/SKILL.md',
+        });
+        const next = [...existing, trace];
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(next));
+
+        // Download identical runs.json ready to upload in ARK UI or drop into data/imports/
+        const blob = new Blob([JSON.stringify(next, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'xplrst-design-md.runs.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    </script>
+  </body>
+</html>

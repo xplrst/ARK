@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agentic Research Kit (ARK) | Telemetry &amp; Routing Observatory</title>
+    <meta
+      name="description"
+      content="Standalone Agentic Research Kit (ARK) telemetry observatory visualizing multi-project agent-routing runs.jsonl and runs.json traces, token/cost anatomy, skill pruning audits, and pre-flight Option A/B/C estimators."
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Agentic Research Kit (ARK) | Telemetry & Routing Observatory"
+    />
+    <meta
+      property="og:description"
+      content="Portable multi-project routing telemetry dashboard visualizing route tiers, candidate match scores, token budgets, and kill-switch events."
+    />
+    <meta name="theme-color" content="#131314" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": "Agentic Research Kit (ARK) Routing Telemetry Log",
+        "description": "Sanitized multi-project NDJSON/JSON execution traces recording route-tier selection, candidate persona and SKILL.md match scores, rejection taxonomies, and itemized token/USD accounting."
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
