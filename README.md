@@ -240,20 +240,29 @@ $$\rho_{\text{reason}} = \begin{cases}
 
 **Intuition:** Before running expensive multi-file edits, ARK estimates expected token consumption for competing plans (Option A / B / C) by adding a rework risk buffer $R_{\text{buf}}$ so fragile "quick hacks" that trigger retry loops are penalized fairly.
 
-$$\delta(\text{profile}) = \begin{cases}
+$$
+\delta(\text{profile}) = \begin{cases}
 3.8, & \text{if } \text{profile} = \text{markdown} \\
 3.2, & \text{if } \text{profile} = \text{code} \\
 3.1, & \text{if } \text{profile} = \text{json\_xml}
-\end{cases}$$
+\end{cases}
+$$
 
-$$I_{\text{base}} = \sum_{s \in \mathcal{S}_{\text{ctx}}} \left\lceil \frac{\text{chars}(s)}{\delta(\text{profile}(s))} \right\rceil + \sum_{k \in \mathcal{S}_{\text{sel}}} w_k, \qquad I_{\text{tot}} = I_{\text{base}} + \text{round}\!\left(\alpha \cdot I_{\text{base}}\right)$$
+$$
+I_{\text{base}} = \sum_{s \in \mathcal{S}_{\text{ctx}}} \left\lceil \frac{\text{chars}(s)}{\delta(\text{profile}(s))} \right\rceil + \sum_{k \in \mathcal{S}_{\text{sel}}} w_k, \qquad I_{\text{tot}} = I_{\text{base}} + \text{round}\left(\alpha \cdot I_{\text{base}}\right)
+$$
 
-$$R_{\text{buf}} = \text{round}\!\left( P_{\text{rework}} \cdot \left( 2200 + 0.35 \cdot I_{\text{tot}} \right) \right), \qquad E[T_{\text{opt}}] = I_{\text{tot}} + \text{round}\!\left(\gamma \cdot O_{\text{band}}\right) + R_{\text{buf}}$$
+$$
+R_{\text{buf}} = \text{round}\left( P_{\text{rework}} \cdot \left( 2200 + 0.35 \cdot I_{\text{tot}} \right) \right), \qquad E[T_{\text{opt}}] = I_{\text{tot}} + \text{round}\left(\gamma \cdot O_{\text{band}}\right) + R_{\text{buf}}
+$$
 
-$$\varepsilon_{\text{cal}} = \begin{cases}
-\dfrac{T_{\text{obs}} - E[T_{\text{opt}}]}{E[T_{\text{opt}}]} \times 100\%, & \text{if } E[T_{\text{opt}}] > 0 \;\land\; T_{\text{obs}} \neq \text{null} \\
+$$
+\varepsilon\_{\text{cal}} = \begin{cases}
+\dfrac{T_{\text{obs}} - E[T_{\text{opt}}]}{E[T_{\text{opt}}]} \times 100\text{\%}, & \text{if } E[T_{\text{opt}}] > 0 \;\land\; T_{\text{obs}} \neq \text{null} \\
 \text{null}, & \text{otherwise}
-\end{cases}$$
+\end{cases}
+$$
+
 
 **Symbol & Unit Legend:**
 
@@ -277,16 +286,16 @@ $$\varepsilon_{\text{cal}} = \begin{cases}
 
 **Intuition:** Every candidate `SKILL.md` considered by the router but rejected still incurs routing/evaluation context overhead; ARK flags heavy skills that are rarely selected (`PRUNE_OR_GATE`) or frequently selected yet overly verbose (`COMPRESS_SPEC`).
 
-$$W_k = \bar{w}_k \cdot \left( n_{\text{eval}, k} - n_{\text{sel}, k} \right)$$
+$$W\_k = \bar{w}\_k \cdot \left( n\_{\text{eval}, k} - n\_{\text{sel}, k} \right)$$
 
-$$\sigma_k = \begin{cases}
-\dfrac{n_{\text{sel}, k}}{n_{\text{eval}, k}} \times 100\%, & \text{if } n_{\text{eval}, k} > 0 \\
+$$\sigma\_k = \begin{cases}
+\dfrac{n\_{\text{sel}, k}}{n\_{\text{eval}, k}} \times 100\%, & \text{if } n\_{\text{eval}, k} > 0 \\
 0\%, & \text{otherwise}
 \end{cases}$$
 
 $$\text{Action}(k) = \begin{cases}
-\text{PRUNE\_OR\_GATE}, & \text{if } n_{\text{eval}, k} > 0 \;\land\; \sigma_k < 10\% \;\land\; \bar{w}_k > 1000 \\
-\text{COMPRESS\_SPEC}, & \text{if } n_{\text{eval}, k} > 0 \;\land\; \sigma_k \ge 25\% \;\land\; \bar{w}_k > 1200 \\
+\text{PRUNE\_OR\_GATE}, & \text{if } n\_{\text{eval}, k} > 0 \;\land\; \sigma\_k < 10\% \;\land\; \bar{w}_k > 1000 \\
+\text{COMPRESS\_SPEC}, & \text{if } n\_{\text{eval}, k} > 0 \;\land\; \sigma_k \ge 25\% \;\land\; \bar{w}_k > 1200 \\
 \text{RETAIN}, & \text{otherwise}
 \end{cases}$$
 
