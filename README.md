@@ -300,20 +300,30 @@ E[T_{\text{opt}}] = I_{\text{tot}} + \text{round}\!\left(\gamma \cdot O_{\text{b
 ### 5.4 Skill Pruning Audit & Wasted Evaluation Drag
 
 **Intuition:** Every candidate `SKILL.md` considered by the router but rejected still incurs routing/evaluation context overhead; ARK flags heavy skills that are rarely selected (`PRUNE_OR_GATE`) or frequently selected yet overly verbose (`COMPRESS_SPEC`).
-```math
-$$W\_k = \bar{w}\_k \cdot \left( n\_{\text{eval}, k} - n\_{\text{sel}, k} \right)
 
-\sigma\_k = \begin{cases}
-\dfrac{n\_{\text{sel}, k}}{n\_{\text{eval}, k}} \times 100\%, & \text{if } n\_{\text{eval}, k} > 0 \\
-0\%, & \text{otherwise}
-\end{cases}$$
-```
+**1. Wasted Evaluation Tokens**
+
 ```math
-$$\text{Action}(k) = \begin{cases}
-\text{PRUNE\_OR\_GATE}, & \text{if } n\_{\text{eval}, k} > 0 \;\land\; \sigma\_k < 10\% \;\land\; \bar{w}_k > 1000 \\
-\text{COMPRESS\_SPEC}, & \text{if } n\_{\text{eval}, k} > 0 \;\land\; \sigma_k \ge 25\% \;\land\; \bar{w}_k > 1200 \\
+W_k = \bar{w}_k \cdot \left( n_{\text{eval}, k} - n_{\text{sel}, k} \right)
+```
+
+**2. Skill Selection Efficiency Rate**
+
+```math
+\sigma_k = \begin{cases}
+\dfrac{n_{\text{sel}, k}}{n_{\text{eval}, k}} \times 100\%, & \text{if } n_{\text{eval}, k} > 0 \\
+0\%, & \text{otherwise}
+\end{cases}
+```
+
+**3. Deterministic Pruning & Compression Rule**
+
+```math
+\text{Action}(k) = \begin{cases}
+\text{PRUNE\_OR\_GATE}, & \text{if } n_{\text{eval}, k} > 0 \;\land\; \sigma_k < 10\% \;\land\; \bar{w}_k > 1000 \\
+\text{COMPRESS\_SPEC}, & \text{if } n_{\text{eval}, k} > 0 \;\land\; \sigma_k \ge 25\% \;\land\; \bar{w}_k > 1200 \\
 \text{RETAIN}, & \text{otherwise}
-\end{cases}$$
+\end{cases}
 ```
 
 **Symbol & Unit Legend:**
