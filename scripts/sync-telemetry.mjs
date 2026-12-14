@@ -485,6 +485,7 @@ function main() {
   const distIndex = path.join(config.distDir, 'index.html');
   if ((flags.publish || fs.existsSync(distIndex)) && fs.existsSync(config.distDir)) {
     for (const publishDir of config.hostPublishDirs) {
+      if (path.resolve(config.distDir) === path.resolve(publishDir)) continue;
       const targetAssetsDir = path.join(publishDir, 'assets');
       if (fs.existsSync(path.join(config.distDir, 'assets')) && fs.existsSync(targetAssetsDir)) {
         fs.rmSync(targetAssetsDir, { recursive: true, force: true });
@@ -506,6 +507,11 @@ function main() {
   const outResearchDir = path.join(config.hostRoot, 'out', 'research');
   if (fs.existsSync(outResearchDir)) {
     targetDataDirs.add(path.join(outResearchDir, 'data'));
+  }
+
+  const rootDistResearchDir = path.join(config.hostRoot, 'dist', 'research');
+  if (fs.existsSync(rootDistResearchDir)) {
+    targetDataDirs.add(path.join(rootDistResearchDir, 'data'));
   }
 
   const expectedRunsSha = crypto.createHash('sha256').update(runsPayload, 'utf8').digest('hex');

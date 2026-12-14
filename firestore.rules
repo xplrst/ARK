@@ -1,0 +1,11 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Zero-trust Spark Plan baseline: ARK relies strictly on static hosting and JSON/NDJSON assets.
+    // Explicit authenticated collection rules must be authored before enabling any Firestore reads/writes.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

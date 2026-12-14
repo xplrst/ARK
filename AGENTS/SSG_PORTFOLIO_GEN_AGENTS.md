@@ -43,7 +43,7 @@
 
 ## 5. `[Agent: Editorial Copywriter (`copywriter`)]`
 - **Trigger:** Prompts requesting humanized web copy, landing page text, case studies, or research summaries from technical docs (`TARGET_PAGE:`).
-- **Primary Skill:** `skills/copywriting/SKILL.md`
+- **Primary Skill:** `skills/landing-page/copywriting/SKILL.md`
 - **Mandate:** Translate developer-centric documentation into clear, human-centered prose stripped of AI clichés, buzzwords, and unverified claims.
 - **Cross-Agent Handoffs:**
   - **To `SEO Agent`:** Pass generated H1–H3 hierarchies and meta descriptions for keyword and semantic validation when targeting public-facing pages.

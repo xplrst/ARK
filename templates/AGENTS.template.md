@@ -14,6 +14,8 @@
    - Hash prompts via SHA-256 (`prompt_hash`); never log raw prompts, credentials, or PII.
    - Keep unmeasured `usageMetadata` token fields explicitly `null` (`telemetry_status: "pending"`).
 4. **Identical Cross-Project Export (`runs.json` / `runs.jsonl`):** Sync traces via `node agentic-research-kit/scripts/sync-telemetry.mjs` so local views and the central `/research/dashboard` observatory consume byte-identical JSON/NDJSON schemas.
+5. **Centralized Design & Tag Management (`/DESIGN.md` → `/theme.ts` & `/analytics.ts`):** Keep visual tokens centralized in `/theme.ts` and tag manager / analytics scripts centralized in `/analytics.ts` (one deduplicated `<head>` injection per page).
+6. **Changelog & Reference Documentation Sync:** Maintain `/CHANGELOG.md` using [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) (`Added`, `Changed`, `Fixed`, `Security`) and keep `README.md`, `AGENTS.md`, and `DESIGN.md` synchronized with shipped code.
 
 ---
 
@@ -22,11 +24,12 @@
 | Persona ID | Role & Domain Scope | Default Route Tier | Accompanying `SKILL.md` Paths |
 |---|---|---|---|
 | `Domain_Architect` | Core product architecture, modules, and build stability (e.g., Design Token engine / compiler) | `route_2` | `skills/core/architecture/SKILL.md` |
-| `Design_Token_Specialist` *(Example for `xplrst-design-md`)* | `DESIGN.md` parsing, Material 3 / CSS custom-property bridging, WCAG contrast verification | `route_1`–`route_2` | `skills/design-tokens/SKILL.md` |
-| `Research_Assistant` | Paired routing ablations (`markdown` vs. `xml` vs. `skill_md`), reasoning cost isolation, `[PENDING_RUN]` hygiene | `route_3` | `skills/research/routing_ablation_analyzer/SKILL.md`<br>`skills/research/skill_pruning_auditor/SKILL.md` |
-| `Portability_Architect` | `runs.json` / `runs.jsonl` v1.0 schema integrity, `airk.config.json`, cross-repo merge & kill-switch compliance | `route_2` | `skills/telemetry-portability/SKILL.md` |
-| `Data_Visualization_Engineer` | Standalone ARK dashboard (`agentic-research-kit/research-dashboard/`), M3 dark tokens, native SVG charts | `route_2` | `skills/research-dashboard/SKILL.md` |
-| `Security_Quality_Guard` | Zero-error TypeScript/lint, dependency hygiene, secret redaction | `route_1`–`route_2` | `skills/security-quality/SKILL.md` |
+| `Systems_Design_Architect` *(Example for `xplrst-design-md`)* | Creating & maintaining `/DESIGN.md`, compiling centralized `/theme.ts` / CSS custom properties, and WCAG contrast verification | `route_1`–`route_2` | `skills/landing-page/design-md-interpreter/SKILL.md`<br>`skills/landing-page/m3-design-md-token-bridge/SKILL.md`<br>`skills/landing-page/m3-theme-token-bridge/SKILL.md` |
+| `Research_Assistant` | Paired routing ablations (`markdown` vs. `xml` vs. `skill_md`), reasoning cost isolation, `[PENDING_RUN]` hygiene | `route_3` | `skills/ark/routing_ablation_analyzer/SKILL.md`<br>`skills/ark/skill_pruning_auditor/SKILL.md`<br>`skills/ark/manuscript_table_synthesizer/SKILL.md` |
+| `Portability_Architect` | `runs.json` / `runs.jsonl` v1.0 schema integrity, `airk.config.json`, cross-repo merge & kill-switch compliance | `route_2` | `skills/ark/telemetry-portability/SKILL.md` |
+| `Data_Visualization_Engineer` | Standalone ARK dashboard (`research-dashboard/`), M3 dark tokens (`/theme.ts` + `styles/tokens.css`), native SVG charts | `route_2` | `skills/ark/research-dashboard/SKILL.md` |
+| `Technical_Copywriter` | `CHANGELOG.md` release tracking, README/reference documentation sync, and humanized overview copy | `route_1`–`route_2` | `skills/ark/documentation-changelog-maintainer/SKILL.md`<br>`skills/landing-page/copywriting/SKILL.md` |
+| `Security_Quality_Guard` | Zero-error TypeScript/lint, dependency hygiene, secret redaction | `route_1`–`route_2` | `skills/landing-page/npm-dependency-hygiene/SKILL.md` |
 
 ---
 
@@ -50,8 +53,8 @@ node agentic-research-kit/scripts/record-run.mjs \
   --project xplrst-design-md \
   --tier route_2 \
   --arch skill_md \
-  --persona Design_Token_Specialist \
-  --skills skills/design-tokens/SKILL.md \
+  --persona Systems_Design_Architect \
+  --skills skills/landing-page/design-md-interpreter/SKILL.md,skills/landing-page/m3-theme-token-bridge/SKILL.md \
   --prompt "Describe task intent (hashed to SHA-256; raw prompt never stored)"
 
 # 2. Rebuild & publish standalone static dashboard -> public/research (or your host public dir)

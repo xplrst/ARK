@@ -106,6 +106,25 @@ function isKillSwitchTriggered() {
   return { enabled: true, triggered: false };
 }
 
+const SECRET_PATTERNS = [
+  { pattern: /\bAIza[0-9A-Za-z_-]{20,}\b/g, replacement: '[REDACTED_API_KEY]' },
+  { pattern: /\bsk-[0-9A-Za-z_-]{16,}\b/g, replacement: '[REDACTED_SECRET_KEY]' },
+  { pattern: /\bBearer\s+[A-Za-z0-9._~+/-]+=*\b/gi, replacement: 'Bearer [REDACTED_TOKEN]' },
+  {
+    pattern: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g,
+    replacement: '[REDACTED_EMAIL]',
+  },
+];
+
+function redactText(value) {
+  if (typeof value !== 'string') return '';
+  let clean = value;
+  for (const { pattern, replacement } of SECRET_PATTERNS) {
+    clean = clean.replace(pattern, replacement);
+  }
+  return clean;
+}
+
 function sha256Hex(value) {
   return crypto.createHash('sha256').update(value, 'utf8').digest('hex');
 }
@@ -247,7 +266,7 @@ async function main() {
   for (const personaName of personasArg) {
     candidates.push({
       kind: 'persona',
-      name: personaName,
+      name: redactText(personaName),
       match_score: Number(args.score ?? 0.95),
       selected: true,
     });
@@ -260,11 +279,11 @@ async function main() {
         if (!item?.name) continue;
         candidates.push({
           kind: 'persona',
-          name: String(item.name),
+          name: redactText(String(item.name)),
           match_score: Number(item.match_score ?? 0.25),
           selected: false,
-          rejection_reason: String(
-            item.rejection_reason ?? 'Excluded by deterministic intent classification',
+          rejection_reason: redactText(
+            String(item.rejection_reason ?? 'Excluded by deterministic intent classification'),
           ),
         });
       }
@@ -278,10 +297,10 @@ async function main() {
       if (!name) continue;
       candidates.push({
         kind: 'persona',
-        name,
+        name: redactText(name),
         match_score: Number(scoreStr || 0.25),
         selected: false,
-        rejection_reason: reason || 'Excluded by deterministic intent classification',
+        rejection_reason: redactText(reason || 'Excluded by deterministic intent classification'),
       });
     }
   }
@@ -302,7 +321,7 @@ async function main() {
     const parsed = JSON.parse(args['rejected-skills-json']);
     if (Array.isArray(parsed)) {
       for (const item of parsed) {
-        const sPath = String(item?.skill_path ?? item?.name ?? '').trim();
+        const sPath = redactText(String(item?.skill_path ?? item?.name ?? '').trim());
         if (!sPath) continue;
         const entry = manifestMap.get(sPath);
         candidates.push({
@@ -314,14 +333,16 @@ async function main() {
             : {}),
           match_score: Number(item.match_score ?? 0.21),
           selected: false,
-          rejection_reason: String(item.rejection_reason ?? 'Not triggered by prompt intent gate'),
+          rejection_reason: redactText(
+            String(item.rejection_reason ?? 'Not triggered by prompt intent gate'),
+          ),
         });
       }
     }
   } else if (args['rejected-skills']) {
     for (const item of splitCandidateSpecs(args['rejected-skills'])) {
       const parts = item.split('|');
-      const sPath = parts[0]?.trim();
+      const sPath = redactText(parts[0]?.trim() ?? '');
       const reason = parts.slice(1).join('|').trim();
       if (!sPath) continue;
       const entry = manifestMap.get(sPath);
@@ -334,7 +355,7 @@ async function main() {
           : {}),
         match_score: 0.21,
         selected: false,
-        rejection_reason: reason || 'Not triggered by prompt intent gate',
+        rejection_reason: redactText(reason || 'Not triggered by prompt intent gate'),
       });
     }
   }
@@ -377,23 +398,25 @@ async function main() {
 
   const record = {
     schema_version: '1.0',
-    run_id: runId,
-    timestamp: new Date().toISOString(),
+    run_id: redactText(runId),
+    timestamp: args.timestamp ?? new Date().toISOString(),
     mode: args.mode ?? 'CODE_AND_ARCHITECTURE_MODE',
     architecture: args.arch ?? 'skill_md',
     route_tier: args.tier ?? 'route_2',
-    model_id: modelId,
+    model_id: redactText(modelId),
     ...(thinkingBudget !== null ? { thinking_budget_tokens: thinkingBudget } : {}),
-    selected_persona: personasArg[0] ?? 'Research_Assistant',
-    selected_skill_path: primarySkillPath,
-    experiment_cohort: args.cohort ?? 'routing_ablation_v1',
-    project_tag: args.project ?? config.projectTag,
+    selected_persona: redactText(personasArg[0] ?? 'Research_Assistant'),
+    selected_skill_path: redactText(primarySkillPath),
+    experiment_cohort: redactText(args.cohort ?? 'routing_ablation_v1'),
+    project_tag: redactText(args.project ?? config.projectTag),
     prompt_hash: promptHash,
     candidates_evaluated: killSwitch.triggered ? [] : candidates,
     tokens: killSwitch.triggered
       ? { input: null, output: null, total: null, cost_usd: null, telemetry_status: 'pending' }
       : tokens,
-    kill_switch: killSwitch,
+    kill_switch: killSwitch.reason
+      ? { ...killSwitch, reason: redactText(killSwitch.reason) }
+      : killSwitch,
     latency_ms: latencyMs,
   };
 

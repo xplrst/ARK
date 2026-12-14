@@ -1,0 +1,13 @@
+# Dependencies & build outputs
+node_modules/
+research-dashboard/node_modules/
+dist/
+.firebase/
+firebase-debug.log
+firestore-debug.log
+
+# Local environment secrets
+.env
+.env.local
+.env.*.local
+data/*.local.jsonl

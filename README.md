@@ -66,13 +66,17 @@ When cloned from the standalone GitHub template repository into a fresh workspac
 
 ```text
 <your-new-repo>/
-├── AGENTS.md                              # Master Multi-Agent Orchestrator & Persona Roster
-├── AGENTS-v1.md                           # Baseline Orchestrator Reference
-├── skills/                                # Full Curated SKILL.md Library
-│   ├── telemetry-portability/SKILL.md     # Cross-repo schema, sync, & kill-switch contract
-│   ├── research-dashboard/SKILL.md        # M3 dark SVG observatory & Lighthouse 100 rules
-│   ├── research/                          # Empirical ablations, pruning audit, LaTeX tables
-│   └── personal_site/                     # Reference domain skills (static export, M3, SEO, guards)
+├── AGENTS.md                              # Master Multi-Agent Orchestrator & Persona Roster (36 / 36 skills)
+├── CHANGELOG.md                           # Keep a Changelog + SemVer Release History
+├── DESIGN.md                              # Stitch Design System Spec (compiled to /theme.ts)
+├── theme.ts                               # Centralized TypeScript & M3 CSS Custom-Property Tokens
+├── analytics.ts                           # Centralized Tag Manager (GTM-T7CPQ5S4) & Analytics Script Engine
+├── firebase.json                          # Firebase Spark Plan Static Hosting (dist/) & Cache Headers
+├── firebase-config.json / .ts             # Public Web Config & Lazy Non-Blocking Firebase Analytics
+├── firestore.rules                        # Default-Deny Zero-Trust Firestore Security Rules
+├── skills/                                # Full Curated SKILL.md Library (36 / 36 mapped)
+│   ├── ark/                               # Core telemetry portability, research dashboard, changelog & ablation specs
+│   └── landing-page/                      # Systems design (DESIGN.md -> theme.ts), UI, Firebase & SEO/GEO skills
 │
 └── agentic-research-kit/                  # Portable Core Kit (zero host-framework coupling)
     ├── README.md                          # Overview, math spec, & AI Studio setup prompt
@@ -383,6 +387,8 @@ $$\Delta h = \max\!\left(\, \max_{b \in \mathcal{B}_{\text{tier}}} h_b - \min_{b
 | `GEMINI_API_KEY` | Process env (`.env.local` / shell) | *Unset* | Enables live `usageMetadata` capture in `record-run.mjs --live-gemini` and `run-ablation.mjs --execute` |
 | `ARK_TELEMETRY` | Process env (`on` / `off`) | `"on"` | Runtime kill-switch overriding emitter behavior without modifying code |
 | `VITE_ARK_DEFAULT_PROJECT` | Build-time Vite env | `"all"` | Pre-selects a specific `project_tag` filter when `/research/dashboard` loads |
+| `VITE_GTM_ID` | `/analytics.ts` / Vite env | `"GTM-T7CPQ5S4"` | Centralized Google Tag container ID injected once immediately after `<head>` |
+| `VITE_ANALYTICS_ENABLED` | `/analytics.ts` / Vite env | `"true"` | Global kill-switch for centralized Tag Manager & analytics injection |
 
 ### 6-Step CLI Workflow
 
@@ -418,6 +424,19 @@ node agentic-research-kit/scripts/sync-telemetry.mjs \
 node agentic-research-kit/scripts/run-ablation.mjs
 ```
 
+### Firebase Spark Plan Static Hosting Deployment
+
+This workspace includes root [`firebase.json`](./firebase.json), [`firebase-config.json`](./firebase-config.json), [`firebase-config.ts`](./firebase-config.ts), [`.firebaserc`](./.firebaserc), and default-deny [`firestore.rules`](./firestore.rules) configured for **100% Firebase Spark Plan compliance** (static CDN hosting only, zero Blaze-only Cloud Functions or App Hosting compute, zero unrequested Firestore reads/writes):
+
+```bash
+# 1. Build standalone /research observatory + root overview bundle into dist/
+npm run build:research
+npm run build
+
+# 2. Deploy static Hosting bundle & default-deny Firestore rules (Spark Plan)
+firebase deploy --only hosting,firestore:rules
+```
+
 ---
 
 ## 7. AGENT Instructions: Initial Project Setup Prompt
@@ -451,7 +470,7 @@ This workspace already contains:
 ### Mandatory Execution Checklist
 
 1. **Read Governance & Contracts First:**
-   - Inspect `AGENTS.md`, `agentic-research-kit/airk.config.json`, `agentic-research-kit/AGENTIC_RESEARCH_KIT.md`, `agentic-research-kit/TELEMETRY_SETUP.md`, and `skills/telemetry-portability/SKILL.md`.
+   - Inspect `AGENTS.md`, `DESIGN.md`, `theme.ts`, `agentic-research-kit/airk.config.json`, `agentic-research-kit/AGENTIC_RESEARCH_KIT.md`, `agentic-research-kit/TELEMETRY_SETUP.md`, and `skills/ark/telemetry-portability/SKILL.md`.
    - Do NOT invent metrics or fabricate `usageMetadata`; preserve `[PENDING_RUN]` (`telemetry_status: "pending"` with `null` counters) whenever live API `usageMetadata` is absent.
 
 2. **Configure Project Identity & Telemetry Store:**
@@ -492,13 +511,15 @@ This workspace already contains:
 
 | Resource | Path | Purpose |
 |---|---|---|
+| **Governance & Release History** | [`CHANGELOG.md`](./CHANGELOG.md) · [`AGENTS.md`](./AGENTS.md) | SemVer release notes (Keep a Changelog) and full 36-skill Persona Roster |
+| **Design, Analytics & Hosting** | [`DESIGN.md`](./DESIGN.md) · [`theme.ts`](./theme.ts) · [`analytics.ts`](./analytics.ts) · [`firebase.json`](./firebase.json) | Stitch design system, centralized M3 tokens, single-tag GTM registry, and Spark Plan hosting |
 | **Architecture & Portability Contract** | [`agentic-research-kit/AGENTIC_RESEARCH_KIT.md`](./agentic-research-kit/AGENTIC_RESEARCH_KIT.md) | Core isolation guarantees, compatibility matrix, and directory map |
 | **Empirical Study & Methodology** | [`agentic-research-kit/AGENTIC_RESEARCH_README.md`](./agentic-research-kit/AGENTIC_RESEARCH_README.md) | Four research questions, `[PENDING_RUN]` rules, privacy & kill-switch protocol |
 | **Drop-In Setup & Walkthroughs** | [`agentic-research-kit/TELEMETRY_SETUP.md`](./agentic-research-kit/TELEMETRY_SETUP.md) | Next.js, React + Vite, Vanilla JS, Express, and `xplrst-design-md` integration |
 | **Template System Instruction** | [`agentic-research-kit/templates/system-instruction.xml`](./agentic-research-kit/templates/system-instruction.xml) | `<routing_telemetry_on>`, `<routing_telemetry_off>`, `<intent_routing>` |
 | **Template Governance Files** | [`agentic-research-kit/templates/AGENTS.template.md`](./agentic-research-kit/templates/AGENTS.template.md) · [`SKILL.template.md`](./agentic-research-kit/templates/SKILL.template.md) | Starter multi-agent Persona Roster and lean `SKILL.md` frontmatter blueprint |
 | **Framework Adapters** | [`agentic-research-kit/templates/integration-examples/`](./agentic-research-kit/templates/integration-examples/) | Copy-paste wrappers for Next.js, React, Vanilla JS, and Express |
-| **Curated Skill Library** | [`skills/`](./skills/) | Pre-indexed core, research, and reference domain skills |
+| **Curated Skill Library** | [`skills/`](./skills/) | Pre-indexed core, research, changelog, and reference domain skills |
 
 ### Extending ARK (Skills, Pricing & Observatory Views)
 

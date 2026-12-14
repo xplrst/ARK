@@ -1,7 +1,7 @@
 # Agentic Research Kit (`ARK`) — Architecture & Portability Overview
 
 > **Bundle ID:** `agentic-research-kit/` (`ARK`)
-> **Companion Docs:** [`AGENTIC_RESEARCH_README.md`](./AGENTIC_RESEARCH_README.md) (Study Intent & Methodology) · [`TELEMETRY_SETUP.md`](./TELEMETRY_SETUP.md) (Drop-In Setup & Governance Templates)
+> **Companion Docs:** [`CHANGELOG.md`](./CHANGELOG.md) · [`AGENTIC_RESEARCH_README.md`](./AGENTIC_RESEARCH_README.md) (Study Intent & Methodology) · [`TELEMETRY_SETUP.md`](./TELEMETRY_SETUP.md) (Drop-In Setup & Governance Templates)
 
 **Agentic Research Kit (`ARK`)** is a standalone, zero-lock-in telemetry collection engine and Material Design 3 (`M3`) dark observatory built to drop into **any repository**—Next.js, React + Vite, Vanilla JS / static HTML, Astro, or Node/Express—while feeding identical `runs.json` / `runs.jsonl` traces into a central multi-project `/research/dashboard` observatory.
 
@@ -11,14 +11,15 @@
 
 1. **Zero Host-Framework Coupling:**
    - `logger/` is pure TypeScript + Web Crypto API with zero Next.js or React imports.
-   - `scripts/` uses zero external npm dependencies (built strictly on Node.js `>= 22.0.0` built-ins: `node:fs`, `node:path`, `node:crypto`, `node:child_process`).
-   - `research-dashboard/` compiles with Vite `base: './'` into `agentic-research-kit/dist/` so the UI resolves `./data/runs.jsonl`, `./data/runs.json`, and `./assets/*` relatively—whether mounted at `/research`, `/research/dashboard`, `/case-study`, or served at `/` on a standalone host.
+   - `scripts/` uses zero external npm dependencies (built strictly on Node.js `>= 22.0.0` built-ins: `node:fs`, `node:path`, `node:crypto`, `node:child_process`) and enforces secret/email scrubbing in both `logger/redactor.ts` and `scripts/record-run.mjs`.
+   - `research-dashboard/` compiles with Vite `base: './'` into `public/research/` (or `agentic-research-kit/dist/`) so the UI resolves `./data/runs.jsonl`, `./data/runs.json`, and `./assets/*` relatively—whether mounted at `/research`, `/research/dashboard`, `/case-study`, or served at `/` on a standalone host or Firebase Spark Hosting.
 2. **Identical Multi-Project Data Contract (`runs.json` & `runs.jsonl`):**
    - Every trace follows `RoutingRunRecord` v1.0 (`schema_version: "1.0"`) tagged with `project_tag` (e.g., `"personal-site"`, `"xplrst-design-md"`).
-   - `sync-telemetry.mjs` emits byte-identical `runs.jsonl` (NDJSON) and `runs.json` (JSON array) plus a SHA-256 parity check across canonical `agentic-research-kit/data/`, `dist/data/`, and every configured host `public/` mirror.
+   - `sync-telemetry.mjs` emits byte-identical `runs.jsonl` (NDJSON) and `runs.json` (JSON array) plus a post-write SHA-256 parity check across canonical `data/`, `public/research/data/`, `research-dashboard/public/data/`, `dist/research/data/` (when present), and `syncedSnapshot.ts`.
 3. **Central Observatory + Satellite Project Topology:**
    - **Satellite Repositories** (such as **Design Token Studio / `xplrst-design-md`**) drop in `agentic-research-kit/`, set `"projectTag": "xplrst-design-md"` in `airk.config.json`, run their own local dashboard, and export identical `runs.json` / `runs.jsonl`.
    - **Central Observatory** (mounted at `/research` and `/research/dashboard`) aggregates satellite exports via `data/imports/` or `--import` so you can filter, compare, and export LaTeX/Markdown/CSV tables across every project in one view.
+   - **Optional Shared Host Modules (`/theme.ts`, `/analytics.ts`, `/firebase.json`):** Consuming hosts can pair ARK with centralized `/theme.ts` token overrides, centralized `/analytics.ts` Tag Manager injection (`arkAnalyticsHtmlPlugin()`), and static Firebase Spark Plan hosting (`firestore.rules` deny-all default).
 
 ---
 
@@ -97,7 +98,7 @@ agentic-research-kit/
 | Host Environment | Integration Path | Telemetry Recording Mode | Dashboard Mount Route |
 |---|---|---|---|
 | **Next.js (Static Export / App Router)** | Copy `agentic-research-kit/`, run `sync --publish`, add route shell (`nextjs-research-route.tsx`) | CLI (`record-run.mjs`) or Node script | `/research` & `/research/dashboard` |
-| **React + Vite / SPA** | Copy `agentic-research-kit/`, copy `dist/` to `public/research/`, render `react-mount.tsx` | CLI or browser JSON download / API | `/research` or `/research/dashboard` |
+| **React + Vite / SPA** | Run `build:research` + `sync-telemetry.mjs --publish` to `public/research/`, render `react-mount.tsx`, optionally wire `/theme.ts`, `/analytics.ts`, and `firebase.json` | CLI (`record-run.mjs`) or browser JSON download / API | `/research` or `/research/dashboard` |
 | **Vanilla JS / Static HTML** | Copy `dist/` to static folder, embed or serve directly (`vanilla-js-mount.html`) | Web Crypto browser helper → `runs.json` upload / import | Any static path (`/research/dashboard/`) |
 | **Node / Express Backend** | Mount `dist/` and `data/` with `express.static` (`node-express-server.mjs`) | `POST /api/telemetry` + `telemetryEmitter.ts` | `/research` & `/research/dashboard` |
 

@@ -1,0 +1,5 @@
+{
+  "name": "Agentic Research Kit (ARK)",
+  "description": "Standalone Agentic Research Kit (ARK) telemetry observatory visualizing multi-project agent-routing traces, token/cost anatomy, skill pruning audits, and pre-flight Option A/B/C estimators.",
+  "requestFramePermissions": []
+}

@@ -1,7 +1,7 @@
 # Agentic Research Kit (`ARK`) — Study Intent & Empirical Methodology
 
 > **Study Title:** *Deterministic Skill Routing, Prompt Format Ablations, and Token-Cost Economics Across Multi-Agent Software Workflows*
-> **Companion Docs:** [`AGENTIC_RESEARCH_KIT.md`](./AGENTIC_RESEARCH_KIT.md) · [`TELEMETRY_SETUP.md`](./TELEMETRY_SETUP.md)
+> **Companion Docs:** [`CHANGELOG.md`](./CHANGELOG.md) · [`AGENTIC_RESEARCH_KIT.md`](./AGENTIC_RESEARCH_KIT.md) · [`TELEMETRY_SETUP.md`](./TELEMETRY_SETUP.md)
 
 ---
 

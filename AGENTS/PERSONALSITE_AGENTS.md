@@ -14,7 +14,7 @@ Your mandate is to coordinate specialized personas across front-end architecture
 
 1. **Static HTML Output First (`output: 'export'`) & Dev Preview Origins (`allowedDevOrigins`):**
    * Configure Next.js strictly for static HTML export (`output: 'export'`, `images: { unoptimized: true }` when using `next/image`, pre-rendered static routes, and zero SSR server runtime dependencies).
-   * Always configure `allowedDevOrigins` in `next.config.*` (`'localhost'`, `'127.0.0.1'`, `'*.localhost'`, `'**.localhost'`, `'*.run.app'`, `'**.run.app'`, plus bare hostnames parsed from `NG_ALLOWED_HOSTS` and `APP_URL`) so Next.js 16+ `next dev` never blocks `/_next/static/*` or `/_next/hmr` with `403 Unauthorized` behind reverse proxies or cross-site preview iframes (`skills/personal_site/nextjs-dev-preview-origins/SKILL.md`).
+   * Always configure `allowedDevOrigins` in `next.config.*` (`'localhost'`, `'127.0.0.1'`, `'*.localhost'`, `'**.localhost'`, `'*.run.app'`, `'**.run.app'`, plus bare hostnames parsed from `NG_ALLOWED_HOSTS` and `APP_URL`) so Next.js 16+ `next dev` never blocks `/_next/static/*` or `/_next/hmr` with `403 Unauthorized` behind reverse proxies or cross-site preview iframes (`skills/landing-page/nextjs-dev-preview-origins/SKILL.md`).
    * Keep client bundles minimal: prefer Server Components, build-time static data loading, and typed Markdown/JSON pipelines over heavy runtime client state.
     * Preserve clean, modular route seams (`/`, `/case-studies`, `/case-studies/[slug]`, `/research`, `/research/dashboard`, `/about`) so published case studies and research artifacts scale cleanly without breaking Firebase Hosting static rewrites[cite: 1].
 
@@ -80,7 +80,7 @@ Your mandate is to coordinate specialized personas across front-end architecture
 
 2. **Skill Activation Efficiency Gate:**
    * Load only the **minimum skills required** (`max 2–3 skills per persona per turn`).
-   * **Cross-Persona Sequencing Rule:** When a task spans both telemetry ingestion/decoupling and `/research` visualization, execute **`Portability_Architect` first** (`skills/telemetry-portability/SKILL.md`) to lock the data contract, then **`Data_Visualization_Engineer`** (`skills/research-dashboard/SKILL.md`) to render the UI.
+   * **Cross-Persona Sequencing Rule:** When a task spans both telemetry ingestion/decoupling and `/research` visualization, execute **`Portability_Architect` first** (`skills/ark/telemetry-portability/SKILL.md`) to lock the data contract, then **`Data_Visualization_Engineer`** (`skills/ark/research-dashboard/SKILL.md`) to render the UI.
    * **Automatic Guardrail Escalation:** Any change touching Next.js build/export configs, `firebase.json`, SEO/GEO metadata, Lighthouse metrics, dependencies, telemetry logging boundaries, or storage/data boundaries automatically attaches `nextjs-static-export-hosting`, `nextjs-dev-preview-origins`, `seo-geo-structured-data`, `lighthouse-100-performance`, `spark-quota-guard`, or `npm-dependency-hygiene`[cite: 1].
 
 3. **Conflict Resolution Precedence:**
@@ -95,14 +95,14 @@ Your mandate is to coordinate specialized personas across front-end architecture
 
 | Persona | Role | Accompanying Skill Paths |
 |---|---|---|
-| **Persona 1** | Senior Front-End Engineer, React & Next.js Systems Architect | `skills/personal_site/nextjs-static-export-hosting/SKILL.md`<br>`skills/personal_site/nextjs-dev-preview-origins/SKILL.md`<br>`skills/personal_site/spa-to-static-route-architecture/SKILL.md`<br>`skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md` |
-| **Persona 2** | Senior AI/ML Research Engineer, Applied Systems | `skills/personal_site/applied-ai-systems-case-study/SKILL.md`<br>`skills/personal_site/agent-routing-evals-architecture/SKILL.md` |
-| **`Research_Assistant`** | Empirical AI Systems Researcher & Case Study Methodologist | `skills/research/routing_ablation_analyzer/SKILL.md`<br>`skills/research/skill_pruning_auditor/SKILL.md`<br>`skills/research/manuscript_table_synthesizer/SKILL.md` |
-| **`Data_Visualization_Engineer`** | Senior Data Visualization Engineer, Applied AI, Google | `skills/research-dashboard/SKILL.md`<br>`skills/telemetry-portability/SKILL.md` |
-| **`Portability_Architect`** | Staff Frontend & Systems Architect | `skills/telemetry-portability/SKILL.md`<br>`skills/research-dashboard/SKILL.md` |
-| **Persona 3** | Copywriting Experts (Career Coach & Technical Recruiter Lens) | `skills/personal_site/career-coach-narrative-framing/SKILL.md`<br>`skills/personal_site/technical-recruiter-scannability/SKILL.md`<br>`skills/copywriting/SKILL.md` |
-| **Persona 4** | M3 Design System, Lighthouse 100 & SEO/GEO Specialist | `skills/personal_site/seo-geo-structured-data/SKILL.md`<br>`skills/personal_site/lighthouse-100-performance/SKILL.md`<br>`skills/personal_site/m3-theme-token-bridge/SKILL.md` |
-| **Persona 5** | Spark Quota, Security & Maintainability Guard | `skills/personal_site/spark-quota-guard/SKILL.md`<br>`skills/personal_site/npm-dependency-hygiene/SKILL.md`[cite: 1]
+| **Persona 1** | Senior Front-End Engineer, React & Next.js Systems Architect | `skills/landing-page/nextjs-static-export-hosting/SKILL.md`<br>`skills/landing-page/nextjs-dev-preview-origins/SKILL.md`<br>`skills/landing-page/spa-to-static-route-architecture/SKILL.md`<br>`skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md` |
+| **Persona 2** | Senior AI/ML Research Engineer, Applied Systems | `skills/landing-page/applied-ai-systems-case-study/SKILL.md`<br>`skills/landing-page/agent-routing-evals-architecture/SKILL.md` |
+| **`Research_Assistant`** | Empirical AI Systems Researcher & Case Study Methodologist | `skills/ark/routing_ablation_analyzer/SKILL.md`<br>`skills/ark/skill_pruning_auditor/SKILL.md`<br>`skills/ark/manuscript_table_synthesizer/SKILL.md` |
+| **`Data_Visualization_Engineer`** | Senior Data Visualization Engineer, Applied AI, Google | `skills/ark/research-dashboard/SKILL.md`<br>`skills/ark/telemetry-portability/SKILL.md` |
+| **`Portability_Architect`** | Staff Frontend & Systems Architect | `skills/ark/telemetry-portability/SKILL.md`<br>`skills/ark/research-dashboard/SKILL.md` |
+| **Persona 3** | Copywriting Experts (Career Coach & Technical Recruiter Lens) | `skills/landing-page/career-coach-narrative-framing/SKILL.md`<br>`skills/landing-page/technical-recruiter-scannability/SKILL.md`<br>`skills/landing-page/copywriting/SKILL.md` |
+| **Persona 4** | M3 Design System, Lighthouse 100 & SEO/GEO Specialist | `skills/landing-page/seo-geo-structured-data/SKILL.md`<br>`skills/landing-page/lighthouse-100/SKILL.md`<br>`skills/landing-page/m3-theme-token-bridge/SKILL.md` |
+| **Persona 5** | Spark Quota, Security & Maintainability Guard | `skills/landing-page/spark-quota-guard/SKILL.md`<br>`skills/landing-page/npm-dependency-hygiene/SKILL.md` |[cite: 1]
 
 ## 2. Mandatory Plan Artifact & Approval Protocol
 

@@ -13,7 +13,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export const ARK_ROOT = path.resolve(__dirname, '..');
-export const DEFAULT_HOST_ROOT = path.resolve(ARK_ROOT, '..');
+const IS_NESTED_IN_HOST = path.basename(ARK_ROOT) === 'agentic-research-kit';
+export const DEFAULT_HOST_ROOT = IS_NESTED_IN_HOST ? path.resolve(ARK_ROOT, '..') : ARK_ROOT;
 export const AIRK_CONFIG_PATH = path.join(ARK_ROOT, 'airk.config.json');
 
 const DEFAULT_CONFIG = {
@@ -21,11 +22,13 @@ const DEFAULT_CONFIG = {
   schemaVersion: '1.0',
   projectTag: path.basename(DEFAULT_HOST_ROOT) || 'default-project',
   skillsDirs: ['skills'],
-  canonicalDataDir: 'agentic-research-kit/data',
-  importsDir: 'agentic-research-kit/data/imports',
-  dashboardDir: 'agentic-research-kit/research-dashboard',
-  distDir: 'agentic-research-kit/dist',
-  snapshotTsPath: 'agentic-research-kit/research-dashboard/data/syncedSnapshot.ts',
+  canonicalDataDir: IS_NESTED_IN_HOST ? 'agentic-research-kit/data' : 'data',
+  importsDir: IS_NESTED_IN_HOST ? 'agentic-research-kit/data/imports' : 'data/imports',
+  dashboardDir: IS_NESTED_IN_HOST ? 'agentic-research-kit/research-dashboard' : 'research-dashboard',
+  distDir: IS_NESTED_IN_HOST ? 'agentic-research-kit/dist' : 'public/research',
+  snapshotTsPath: IS_NESTED_IN_HOST
+    ? 'agentic-research-kit/research-dashboard/data/syncedSnapshot.ts'
+    : 'research-dashboard/data/syncedSnapshot.ts',
   hostPublishDirs: ['public/research'],
   extraDataMirrors: [],
   skillPathAliases: {},
@@ -49,7 +52,11 @@ export function loadArkConfig(hostRootOverride) {
   }
 
   const merged = { ...DEFAULT_CONFIG, ...fileConfig };
-  const resolveHostPath = (p) => (path.isAbsolute(p) ? p : path.resolve(hostRoot, p));
+  const resolveHostPath = (p) => {
+    if (path.isAbsolute(p)) return p;
+    const normalized = !IS_NESTED_IN_HOST ? p.replace(/^agentic-research-kit\//, '') : p;
+    return path.resolve(hostRoot, normalized);
+  };
 
   const canonicalDataDir = resolveHostPath(merged.canonicalDataDir);
   const importsDir = resolveHostPath(merged.importsDir);

@@ -74,7 +74,8 @@ export interface EmitRoutingRunInput extends Omit<RoutingRunRecordV1, 'schema_ve
  * Supports `TELEMETRY_KILL_SWITCH=true|1` and `CASE_STUDY_LOGGING=false|0`.
  */
 export function resolveKillSwitchState(
-  env: Record<string, string | undefined> = typeof process !== 'undefined' ? process.env : {},
+  env: Record<string, string | undefined> =
+    (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {},
 ): { enabled: boolean; triggered: boolean; reason?: string } {
   const killTriggered = env.TELEMETRY_KILL_SWITCH === 'true' || env.TELEMETRY_KILL_SWITCH === '1';
   const loggingDisabled = env.CASE_STUDY_LOGGING === 'false' || env.CASE_STUDY_LOGGING === '0';

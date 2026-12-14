@@ -341,7 +341,7 @@ export const App: React.FC = () => {
       <header className="rd-header">
         <div>
           <nav aria-label="Breadcrumb">
-            <a className="rd-breadcrumb" href={DASHBOARD_CONFIG.siteHomeUrl} target="_top">
+            <a className="rd-breadcrumb" href={DASHBOARD_CONFIG.siteHomeUrl} target="_parent">
               {DASHBOARD_CONFIG.siteHomeLabel}
             </a>
           </nav>

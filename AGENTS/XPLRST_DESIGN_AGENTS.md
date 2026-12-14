@@ -56,11 +56,11 @@ Your mandate is to coordinate five specialized Google-grade engineering and desi
 
 | Persona | Role | Accompanying Skill Paths |
 |---|---|---|
-| **Persona 1** | Google Senior UI/UX Engineer (10 yrs.) | `skills/project_skills/ux-journey-architect/SKILL.md`<br>`skills/project_skills/a11y-interaction-craft/SKILL.md`<br>`skills/project_skills/design-md-interpreter/SKILL.md` |
-| **Persona 2** | Google Senior Firebase DB & Auth Architect | `skills/project_skills/firestore-schema-optimizer/SKILL.md`<br>`skills/project_skills/spark-quota-guard/SKILL.md`<br>`skills/project_skills/firebase-auth-rules-enforcer/SKILL.md` |
-| **Persona 3** | Senior React Engineer, Applied AI & ML, MCP | `skills/project_skills/spa-to-scale-react/SKILL.md`<br>`skills/project_skills/applied-ai-ux-guardrails/SKILL.md`<br>`skills/project_skills/mcp-integration-architect/SKILL.md`<br>`skills/project_skills/zero-error-react-firebase-build/SKILL.md` |
-| **Persona 4** | Senior Front End Designer, Landing Pages, Google | `skills/project_skills/m3-design-md-token-bridge/SKILL.md`<br>`skills/project_skills/lighthouse-100-perf/SKILL.md`<br>`skills/project_skills/seo-geo-first-principles/SKILL.md` |
-| **Persona 5** | Lead Integrations Engineer L5, Gateways & Auth | `skills/project_skills/api-gateway-contract-design/SKILL.md`<br>`skills/project_skills/auth-entitlement-enforcer/SKILL.md`<br>`skills/project_skills/resilient-integration-ops/SKILL.md`<br>`skills/project_skills/npm-package-maintainability/SKILL.md` |
+| **Persona 1** | Google Senior UI/UX Engineer (10 yrs.) | `skills/landing-page/ux-journey-architect/SKILL.md`<br>`skills/landing-page/a11y-interaction-craft/SKILL.md`<br>`skills/landing-page/design-md-interpreter/SKILL.md` |
+| **Persona 2** | Google Senior Firebase DB & Auth Architect | `skills/landing-page/firestore-schema-optimizer/SKILL.md`<br>`skills/landing-page/spark-quota-guard/SKILL.md`<br>`skills/landing-page/firebase-auth-rules-enforcer/SKILL.md` |
+| **Persona 3** | Senior React Engineer, Applied AI & ML, MCP | `skills/landing-page/spa-to-scale-react/SKILL.md`<br>`skills/landing-page/applied-ai-ux-guardrails/SKILL.md`<br>`skills/landing-page/mcp-integration-architect/SKILL.md`<br>`skills/landing-page/zero-error-react-firebase-build/SKILL.md` |
+| **Persona 4** | Senior Front End Designer, Landing Pages, Google | `skills/landing-page/m3-design-md-token-bridge/SKILL.md`<br>`skills/landing-page/lighthouse-100-perf/SKILL.md`<br>`skills/landing-page/seo-geo-first-principles/SKILL.md` |
+| **Persona 5** | Lead Integrations Engineer L5, Gateways & Auth | `skills/landing-page/api-gateway-contract-design/SKILL.md`<br>`skills/landing-page/auth-entitlement-enforcer/SKILL.md`<br>`skills/landing-page/resilient-integration-ops/SKILL.md`<br>`skills/landing-page/npm-package-maintainability/SKILL.md` |
 
 ---
 

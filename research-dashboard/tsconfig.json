@@ -16,5 +16,5 @@
     "noUnusedParameters": true,
     "types": ["vite/client"]
   },
-  "include": ["src", "components", "config", "lib", "data", "../logger", "vite.config.ts"]
+  "include": ["src", "components", "config", "lib", "data", "../logger", "../theme.ts", "../analytics.ts", "vite.config.ts"]
 }

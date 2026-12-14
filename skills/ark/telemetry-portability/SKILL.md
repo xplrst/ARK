@@ -1,11 +1,13 @@
 ---
 name: telemetry-portability
+skill_id: telemetry-portability
+skill_path: skills/ark/telemetry-portability/SKILL.md
 description: Standardize the drop-in integration contract for routing telemetry logging (runs.jsonl) and mounting the decoupled /research or /case-study dashboard across multiple repositories and static hosting environments.
 owner_persona: Portability_Architect
 supporting_persona: Data_Visualization_Engineer
 ---
 
-# Telemetry Portability (`telemetry-portability/SKILL.md`)
+# Telemetry Portability (`skills/ark/telemetry-portability/SKILL.md`)
 
 ## 1. Mission & Scope
 Use this skill whenever wiring agent-routing telemetry capture into a new or existing repository, configuring the `runs.jsonl` export contract, mounting `/research` or `/case-study` as a decoupled route or static bundle, or verifying cross-project portability on Firebase Hosting Spark Tier.
@@ -53,7 +55,7 @@ export interface ResearchDashboardConfig {
   architectureLabels: Record<string, string>;
   modeLabels: Record<string, string>;
   projectLabels: Record<string, string>;
-  themeOverrides?: Partial<Record<string, string>>; // Optional --md-sys-color-* overrides
+  themeOverrides?: Partial<Record<string, string>>; // Wired to ARK_DASHBOARD_THEME_OVERRIDES from /theme.ts (synced with /DESIGN.md)
 }
 
 ---

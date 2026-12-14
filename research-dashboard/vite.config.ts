@@ -9,12 +9,21 @@
 
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { arkAnalyticsHtmlPlugin } from '../analytics.ts';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), arkAnalyticsHtmlPlugin()],
   base: './',
+  server: {
+    host: '0.0.0.0',
+    port: 3000,
+    allowedHosts: true,
+    fs: {
+      allow: ['..'],
+    },
+  },
   build: {
-    outDir: '../dist',
+    outDir: '../public/research',
     emptyOutDir: true,
     sourcemap: false,
     rollupOptions: {

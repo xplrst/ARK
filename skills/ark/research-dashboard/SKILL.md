@@ -1,11 +1,13 @@
 ---
 name: research-dashboard
-description: Build, style, integrate, and audit the decoupled, portable /research telemetry dashboard visualizing agent-routing runs.jsonl logs with Material Design 3 dark tokens, zero-bloat SVG/CSS charts, and 100/100 Lighthouse compliance.
+skill_id: research-dashboard
+skill_path: skills/ark/research-dashboard/SKILL.md
+description: Build, style, integrate, and audit the decoupled, portable /research telemetry dashboard visualizing agent-routing runs.jsonl logs with Material Design 3 dark tokens synced from /DESIGN.md and /theme.ts, zero-bloat SVG/CSS charts, and 100/100 Lighthouse compliance.
 owner_persona: Data_Visualization_Engineer
 supporting_persona: Portability_Architect
 ---
 
-# Research Dashboard (`research-dashboard/SKILL.md`)
+# Research Dashboard (`skills/ark/research-dashboard/SKILL.md`)
 
 ## 1. Mission & Scope
 Use this skill whenever creating, modifying, porting, or auditing the `/research` (or `/case-study`) telemetry dashboard, its `runs.jsonl` ingestion adapter, its data visualization components, or its standalone static build output.
@@ -97,7 +99,7 @@ Each newline-delimited JSON record in `runs.jsonl` represents a single agent-rou
 
 export interface EvaluatedCandidate {
   kind: "persona" | "skill";
-  name: string;               // e.g., "Data_Visualization_Engineer" or "skills/research-dashboard/SKILL.md"
+  name: string;               // e.g., "Data_Visualization_Engineer" or "skills/ark/research-dashboard/SKILL.md"
   match_score: number;        // 0.0 to 1.0 (or 0 to 100; normalize consistently in parser.ts)
   selected: boolean;
   rejection_reason?: string;  // Present when selected === false
@@ -171,5 +173,5 @@ To integrate data logging and the `/research` dashboard into another repository:
 ## 8. Pre-Edit Checklist
 Before editing or generating code for the dashboard:
 1. Confirm changes remain inside `research-dashboard/` and keep `/research` decoupled from core site pages.
-2. Confirm colors and surfaces use `--md-sys-color-*` tokens from `styles/tokens.css`.
+2. Confirm colors and surfaces synchronize with `/DESIGN.md`, centralized `/theme.ts` (`ARK_DASHBOARD_THEME_OVERRIDES`), and `--md-sys-color-*` tokens in `research-dashboard/styles/tokens.css`.
 3. Confirm visualizations use native SVG/HTML without adding heavy charting dependencies.

@@ -358,9 +358,9 @@ Paste this XML block into AI Studio **System Instructions** or your agent orches
 | Persona | Domain Responsibility | Route Tier | Skill Paths |
 |---|---|---|---|
 | `Design_Token_Architect` | Token schema AST, `DESIGN.md` parser, M3 palette math, CSS custom-property emitter | `route_1`–`route_2` | `skills/design-tokens/SKILL.md` |
-| `Research_Assistant` | Paired routing ablations, skill pruning audits, `[PENDING_RUN]` discipline | `route_3` | `skills/research/routing_ablation_analyzer/SKILL.md` |
-| `Portability_Architect` | `runs.json` / `runs.jsonl` v1.0 contract, `airk.config.json`, cross-repo merge & kill-switch | `route_2` | `skills/telemetry-portability/SKILL.md` |
-| `Data_Visualization_Engineer` | ARK dashboard UI (`agentic-research-kit/research-dashboard/`), M3 dark tokens, native SVG charts | `route_2` | `skills/research-dashboard/SKILL.md` |
+| `Research_Assistant` | Paired routing ablations, skill pruning audits, `[PENDING_RUN]` discipline | `route_3` | `skills/ark/routing_ablation_analyzer/SKILL.md` |
+| `Portability_Architect` | `runs.json` / `runs.jsonl` v1.0 contract, `airk.config.json`, cross-repo merge & kill-switch | `route_2` | `skills/ark/telemetry-portability/SKILL.md` |
+| `Data_Visualization_Engineer` | ARK dashboard UI (`research-dashboard/`), M3 dark tokens (`/theme.ts` + `styles/tokens.css`), native SVG charts | `route_2` | `skills/ark/research-dashboard/SKILL.md` |
 | `Security_Quality_Guard` | Zero-error TypeScript/lint, dependency hygiene, secret redaction | `route_1` | `skills/security-quality/SKILL.md` |
 
 ## 2. Routing Precedence & Skill Cap
@@ -403,7 +403,7 @@ When `[TELEMETRY=ON]` is active, record candidate evaluation via:
 
 Run these four checks after integrating `agentic-research-kit/` into any repository:
 
-1. **Typecheck ARK:** `npm --prefix agentic-research-kit/research-dashboard run typecheck` -> exits `0`.
-2. **Build Standalone Bundle:** `npm --prefix agentic-research-kit/research-dashboard run build` -> outputs `agentic-research-kit/dist/index.html` with relative `./assets/*` references.
-3. **Sync & Verify Byte-Identical `runs.json` / `runs.jsonl`:** `node agentic-research-kit/scripts/sync-telemetry.mjs --merge-imports --publish` -> confirms SHA-256 parity across all targets.
-4. **Live Smoke Check:** Open `/research` and `/research/dashboard` in your app (or serve `agentic-research-kit/dist/` via `npx serve agentic-research-kit/dist`), confirm zero console errors, toggle `Live runs` vs. `Showcase Fixtures`, and filter by **Project / Repo**.
+1. **Typecheck ARK:** `npm --prefix agentic-research-kit/research-dashboard run typecheck` (or `npm run typecheck` at standalone root) -> exits `0`.
+2. **Build Standalone Bundle:** `npm --prefix agentic-research-kit/research-dashboard run build` -> outputs `index.html` with relative `./assets/*` references (and centralized `/analytics.ts` head tags when wired via `arkAnalyticsHtmlPlugin()`).
+3. **Sync & Verify Byte-Identical `runs.json` / `runs.jsonl`:** `node scripts/sync-telemetry.mjs --merge-imports --publish` -> confirms SHA-256 parity across `data/`, `public/research/data/`, `research-dashboard/public/data/`, and `dist/research/data/`.
+4. **Live Smoke Check & Spark Cache Headers:** Open `/research` and `/research/dashboard`, confirm zero console errors, toggle `Live runs` vs. `Showcase Fixtures`, filter by **Project / Repo**, and verify `firebase.json` serves `no-cache` on HTML / `/research/data/**` with `immutable` caching on hashed assets.
