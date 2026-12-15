@@ -2,7 +2,7 @@
 
 > **Single Source of Truth for Human & AI Engineering Workflows**
 >
-> Companions: [`CHANGELOG.md`](./CHANGELOG.md) · [`DESIGN.md`](./DESIGN.md) · [`theme.ts`](./theme.ts) · [`analytics.ts`](./analytics.ts) · [`firebase.json`](./firebase.json) · [`firestore.rules`](./firestore.rules) · [`README.md`](./README.md) · [`AGENTIC_RESEARCH_KIT.md`](./AGENTIC_RESEARCH_KIT.md) · [`AGENTIC_RESEARCH_README.md`](./AGENTIC_RESEARCH_README.md) · [`TELEMETRY_SETUP.md`](./TELEMETRY_SETUP.md) · [`airk.config.json`](./airk.config.json) · [`templates/system-instruction.xml`](./templates/system-instruction.xml)
+> Companions: [`CHANGELOG.md`](./CHANGELOG.md) · [`DESIGN.md`](./DESIGN.md) · [`theme.ts`](./theme.ts) · [`analytics.ts`](./analytics.ts) · [`firebase.json`](./firebase.json) · [`firestore.rules`](./firestore.rules) · [`README.md`](./README.md) · [`AGENTIC_RESEARCH_KIT.md`](./AGENTIC_RESEARCH_KIT.md) · [`AGENTIC_RESEARCH_README.md`](./AGENTIC_RESEARCH_README.md) · [`docs/TELEMETRY_SETUP.md`](./docs/TELEMETRY_SETUP.md) · [`airk.config.json`](./airk.config.json) · [`templates/system-instruction.xml`](./templates/system-instruction.xml)
 
 ---
 
@@ -30,7 +30,7 @@ You are the **Senior Front End & Systems Design Orchestrator** for **Agentic Res
    - Never fabricate observed `usageMetadata`: keep unmeasured counters explicitly `null` (`telemetry_status: "pending"`).
 
 4. **Zero-Error Build & Engine Hygiene Gate (Non-Negotiable):**
-   - Both root (`npm run typecheck` / `npm run lint` / `npm run build`) and `research-dashboard/` (`npm run build:research`) must exit `0` under strict TypeScript (`"strict": true`, `noUnusedLocals`, `noUnusedParameters`) with zero Node `>= 22` engine warnings.
+   - Both root (`npm run typecheck` / `npm run lint` / `npm run build`) and `research-dashboard/` (`npm run build:research`) must exit `0` under strict TypeScript (`"strict": true`, `noUnusedLocals`, `noUnusedParameters`) with zero `EBADENGINE` warnings, zero unreviewed `install-scripts` (`allowScripts`) warnings, and aligned `engines` (`node >=24.12.0`, `npm >=10.0.0`).
 
 5. **Centralized Tag Management & Firebase Spark Plan Compliance (`/analytics.ts`, `/firebase.json`, `/firestore.rules`):**
    - Store Google Tag (`GTM-T7CPQ5S4`) and third-party analytics scripts in centralized `/analytics.ts` (`arkAnalyticsHtmlPlugin()` + `injectAnalyticsScripts()`), injecting strictly one deduplicated tag immediately after `<head>` on both `/` and `/research`.
@@ -118,7 +118,7 @@ Every active skill across `skills/ark/` (**6**) and `skills/landing-page/` (**30
 | `/templates/system-instruction.xml` | Portable LLM system prompt header (`[TELEMETRY=ON/OFF]`) | References `AGENTS.md` personas and `skills/` candidates with `max 2–3 skills/turn` cap |
 | `/templates/AGENTS.template.md` | Drop-in starter `AGENTS.md` for satellite repositories | Uses `skills/ark/*`, `skills/landing-page/*`, `CHANGELOG.md`, and `Systems_Design_Architect` conventions |
 | `/templates/SKILL.template.md` | Lean starter `SKILL.md` (`~250–600` tokens) | Keeps weights below `PRUNE_OR_GATE` (`> 1,000` tok) and `COMPRESS_SPEC` (`> 1,200` tok) |
-| `/AGENTS/*.md` | Domain reference manifests (`PERSONALSITE_AGENTS.md`, `XPLRST_DESIGN_AGENTS.md`, `LOCALHOLD_AGENTS.md`, `SSG_PORTFOLIO_GEN_AGENTS.md`, `COLOR_PICKER_OVERLAY_AGENT.md`) | Harmonized to `skills/ark/*` and `skills/landing-page/*` where bundled in this repo |
+| `/docs/AGENTS/*.md` | Domain reference manifests (`PERSONALSITE_AGENTS.md`, `XPLRST_DESIGN_AGENTS.md`, `LOCALHOLD_AGENTS.md`, `SSG_PORTFOLIO_GEN_AGENTS.md`, `COLOR_PICKER_OVERLAY_AGENT.md`) | Harmonized to `skills/ark/*` and `skills/landing-page/*` where bundled in this repo |
 | `/airk.config.json` & `/research-dashboard/config/dashboard.config.ts` | Declarative skill alias & observatory config | Maps historical trace paths (`skills/personal_site/*`, `skills/project-page-tool/*`, `skills/research/*`) via `skillPathAliases` to canonical `skills/ark/*` and `skills/landing-page/*` paths |
 
 ---
@@ -139,4 +139,4 @@ npm run build:research
 npm run build
 ```
 
-- **Documentation Check:** Confirm `/CHANGELOG.md` (`[Unreleased]` or dated SemVer release) and impacted reference docs (`/README.md`, `/AGENTS.md`, `/DESIGN.md`, `/TELEMETRY_SETUP.md`) match shipped code and `skills/` paths.
+- **Documentation Check:** Confirm `/CHANGELOG.md` (`[Unreleased]` or dated SemVer release) and impacted reference docs (`/README.md`, `/AGENTS.md`, `/DESIGN.md`, `/docs/TELEMETRY_SETUP.md`) match shipped code and `skills/` paths.

@@ -17,5 +17,7 @@ description: "Enforces strict TypeScript, zero-warning ESLint, clean Vite/Rolldo
 3. **Firebase v9+ Modular SDK Hygiene:**
    - Use tree-shakeable modular imports only (`firebase/app`, `firebase/auth`, `firebase/firestore`, lazy `isSupported()` + dynamic `import('firebase/analytics')`)—never legacy `firebase/compat/*`.
    - Keep secrets out of client bundles and verify `.gitignore` excludes `.env*`, `node_modules/`, `dist/`, and `.firebase/`.
-4. **Security & Verification Sign-Off:**
-   - Confirm `typecheck`, `lint`, `build:research`, and `build` exit `0` with zero warnings and `npm audit` reports `0` critical/high vulnerabilities.
+4. **Dependency, Engine & Install-Script Hygiene (`npm-package-maintainability`):**
+   - Align `"engines"` (`node`, `npm`) in root and sub-workspace `package.json` files with all direct and transitive dependencies (`>=24.12.0` for `firebase@^13.x`, or `>=22.13.0` for `firebase@^12.19.0` + Vite 8/Tailwind 4) so `npm install` emits **zero `EBADENGINE` warnings**.
+   - Review all lifecycle scripts under `"allowScripts"` (e.g., `false` / `npm deny-scripts` for unneeded `postinstall` scripts such as `@firebase/util` and `protobufjs`) so `npm install` emits **zero `install-scripts` / `allowScripts` warnings** and **zero `ERESOLVE` conflicts**.
+   - Keep direct dependencies current and verify `typecheck`, `lint`, `build:research`, `build` exit `0` with zero warnings and `npm audit` reports `0` critical/high vulnerabilities.

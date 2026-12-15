@@ -105,8 +105,8 @@
           "selected": true,
           "match_score": 0.9,
           "rejection_reason": null,
-          "token_weight": 254,
-          "skill_sha256": "4f1c6fe00e84"
+          "token_weight": 325,
+          "skill_sha256": "d663fa5875e4"
         },
         {
           "skill_id": "spark-quota-guard",
@@ -209,8 +209,8 @@
           "selected": true,
           "match_score": 0.91,
           "rejection_reason": null,
-          "token_weight": 432,
-          "skill_sha256": "fc12cd2bbc64"
+          "token_weight": 565,
+          "skill_sha256": "0a619b9b2dcf"
         }
       ]
     },
@@ -345,8 +345,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 432,
-        "skill_sha256": "fc12cd2bbc64",
+        "token_weight": 565,
+        "skill_sha256": "0a619b9b2dcf",
         "match_score": 0.97,
         "selected": true
       }
@@ -758,8 +758,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 432,
-        "skill_sha256": "fc12cd2bbc64",
+        "token_weight": 565,
+        "skill_sha256": "0a619b9b2dcf",
         "match_score": 0.96,
         "selected": true
       },
@@ -837,8 +837,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 432,
-        "skill_sha256": "fc12cd2bbc64",
+        "token_weight": 565,
+        "skill_sha256": "0a619b9b2dcf",
         "match_score": 0.96,
         "selected": true
       },
@@ -901,8 +901,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 432,
-        "skill_sha256": "fc12cd2bbc64",
+        "token_weight": 565,
+        "skill_sha256": "0a619b9b2dcf",
         "match_score": 0.96,
         "selected": true
       },
@@ -980,8 +980,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 432,
-        "skill_sha256": "fc12cd2bbc64",
+        "token_weight": 565,
+        "skill_sha256": "0a619b9b2dcf",
         "match_score": 0.96,
         "selected": true
       },
@@ -1059,8 +1059,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 432,
-        "skill_sha256": "fc12cd2bbc64",
+        "token_weight": 565,
+        "skill_sha256": "0a619b9b2dcf",
         "match_score": 0.96,
         "selected": true
       },
@@ -1132,8 +1132,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 432,
-        "skill_sha256": "fc12cd2bbc64",
+        "token_weight": 565,
+        "skill_sha256": "0a619b9b2dcf",
         "match_score": 0.21,
         "selected": false,
         "rejection_reason": "Icon color update only"
@@ -1202,8 +1202,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 432,
-        "skill_sha256": "fc12cd2bbc64",
+        "token_weight": 565,
+        "skill_sha256": "0a619b9b2dcf",
         "match_score": 0.96,
         "selected": true
       },
@@ -1281,8 +1281,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 432,
-        "skill_sha256": "fc12cd2bbc64",
+        "token_weight": 565,
+        "skill_sha256": "0a619b9b2dcf",
         "match_score": 0.96,
         "selected": true
       },
@@ -1351,8 +1351,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 432,
-        "skill_sha256": "fc12cd2bbc64",
+        "token_weight": 565,
+        "skill_sha256": "0a619b9b2dcf",
         "match_score": 0.96,
         "selected": true
       },
@@ -1448,8 +1448,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 432,
-        "skill_sha256": "fc12cd2bbc64",
+        "token_weight": 565,
+        "skill_sha256": "0a619b9b2dcf",
         "match_score": 0.96,
         "selected": true
       },
@@ -1542,8 +1542,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 432,
-        "skill_sha256": "fc12cd2bbc64",
+        "token_weight": 565,
+        "skill_sha256": "0a619b9b2dcf",
         "match_score": 0.96,
         "selected": true
       },
@@ -1903,8 +1903,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
-        "token_weight": 457,
-        "skill_sha256": "021bde7a7733",
+        "token_weight": 624,
+        "skill_sha256": "e27afa519cd3",
         "match_score": 0.96,
         "selected": true
       },
@@ -1991,8 +1991,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
-        "token_weight": 457,
-        "skill_sha256": "021bde7a7733",
+        "token_weight": 624,
+        "skill_sha256": "e27afa519cd3",
         "match_score": 0.96,
         "selected": true
       },
@@ -2213,6 +2213,182 @@
       "cost_usd": null,
       "estimated_cost_usd": null,
       "pre_flight_estimate": 4844,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261214_ebadengine_audit_plan_27",
+    "timestamp": "2026-12-14T23:34:12.251Z",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_2",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "Security_Quality_Guard",
+    "selected_skill_path": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "436384749fa8727f9fdac8d8c8197d73f4fe5f3fbe22a4170bdbb30cdd428308",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "Security_Quality_Guard",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Systems_Architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Technical_Copywriter",
+        "match_score": 0.18,
+        "selected": false,
+        "rejection_reason": "Package engine and dependency audit plan only; no prose rewrite requested"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
+        "skill_path": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
+        "token_weight": 624,
+        "skill_sha256": "e27afa519cd3",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
+        "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
+        "token_weight": 565,
+        "skill_sha256": "0a619b9b2dcf",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/landing-page/npm-package-maintainability/SKILL.md",
+        "skill_path": "skills/landing-page/npm-package-maintainability/SKILL.md",
+        "token_weight": 651,
+        "skill_sha256": "2f7a3814c62e",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/landing-page/npm-dependency-hygiene/SKILL.md",
+        "skill_path": "skills/landing-page/npm-dependency-hygiene/SKILL.md",
+        "token_weight": 325,
+        "skill_sha256": "d663fa5875e4",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "Superseded by npm-package-maintainability for EBADENGINE and overrides remediation"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 2774,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261215_ebadengine_allowscripts_fix_28",
+    "timestamp": "2026-12-15T18:39:39.543Z",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_2",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "Security_Quality_Guard",
+    "selected_skill_path": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "5ef75caf76007f814cf1fb96bd9bb3304e5dc6bf56c995f419236b2f2f3fb428",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "Security_Quality_Guard",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Systems_Architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Technical_Copywriter",
+        "match_score": 0.18,
+        "selected": false,
+        "rejection_reason": "Dependency engine, allowScripts policy, and zero-error skill governance updates only"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
+        "skill_path": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
+        "token_weight": 624,
+        "skill_sha256": "e27afa519cd3",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
+        "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
+        "token_weight": 565,
+        "skill_sha256": "0a619b9b2dcf",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/landing-page/npm-package-maintainability/SKILL.md",
+        "skill_path": "skills/landing-page/npm-package-maintainability/SKILL.md",
+        "token_weight": 651,
+        "skill_sha256": "2f7a3814c62e",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/landing-page/spark-quota-guard/SKILL.md",
+        "skill_path": "skills/landing-page/spark-quota-guard/SKILL.md",
+        "token_weight": 344,
+        "skill_sha256": "6cceeb7556a0",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "No Firebase Hosting quota or Firestore rule changes in this step"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 2774,
       "telemetry_status": "pending"
     },
     "kill_switch": {
