@@ -74,6 +74,11 @@ When cloned from the standalone GitHub template repository into a fresh workspac
 ├── firebase.json                          # Firebase Spark Plan Static Hosting (dist/) & Cache Headers
 ├── firebase-config.json / .ts             # Public Web Config & Lazy Non-Blocking Firebase Analytics
 ├── firestore.rules                        # Default-Deny Zero-Trust Firestore Security Rules
+├── assets/                                # Brand & Media Assets
+│   ├── favicon/                           # Multi-size SVG, ICO, PNG & Lossless WebP Favicons
+│   └── images/                            # Hero & Multi-Repo Topology Visuals
+├── public/                                # Static Crawl Essentials (robots.txt, sitemap.xml) & Standalone /research
+├── components/PrivacyPolicy.tsx           # Footer-linked /privacy Compliance & Analytics Disclosure Route
 ├── skills/                                # Full Curated SKILL.md Library (36 / 36 mapped)
 │   ├── ark/                               # Core telemetry portability, research dashboard, changelog & ablation specs
 │   └── landing-page/                      # Systems design (DESIGN.md -> theme.ts), UI, Firebase & SEO/GEO skills
@@ -82,7 +87,7 @@ When cloned from the standalone GitHub template repository into a fresh workspac
     ├── README.md                          # Overview, math spec, & AI Studio setup prompt
     ├── AGENTIC_RESEARCH_KIT.md            # Portability guarantees & system contract
     ├── AGENTIC_RESEARCH_README.md         # Formal research questions & methodology
-    ├── TELEMETRY_SETUP.md                 # Copy-paste guides (Next.js, React, Vanilla, xplrst-design-md)
+    ├── docs/TELEMETRY_SETUP.md            # Copy-paste guides (Next.js, React, Vanilla, xplrst-design-md)
     ├── airk.config.json                   # Single declarative config (projectTag, skillsDirs, mirrors)
     │
     ├── logger/                            # Pure TypeScript + Web Crypto library (Node + Browser)

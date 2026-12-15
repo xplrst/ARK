@@ -16,7 +16,7 @@
   },
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 3000",
-    "build": "vite build",
+    "build": "vite build && node -e \"require('fs').cpSync('assets/favicon','dist/assets/favicon',{recursive:true})\"",
     "build:research": "npm --prefix research-dashboard run build",
     "typecheck": "tsc --noEmit && npm --prefix research-dashboard run typecheck",
     "lint": "tsc --noEmit && npm --prefix research-dashboard run typecheck"

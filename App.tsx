@@ -1,18 +1,22 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, Layers } from 'lucide-react';
-import heroObservatoryImg from './src/assets/images/ark_observatory_hero_1797223266775.jpg';
-import topologyImg from './src/assets/images/ark_multi_repo_topology_1797223267211.jpg';
+import heroObservatoryImg from './assets/images/ark_observatory_hero_1797223266775.jpg';
+import topologyImg from './assets/images/ark_multi_repo_topology_1797223267211.jpg';
 import { ObservatoryPreview } from './components/ObservatoryPreview';
 import { MethodologySection } from './components/MethodologySection';
 import { IntegrationGuide } from './components/IntegrationGuide';
+import { PrivacyPolicy } from './components/PrivacyPolicy';
 import { trackAnalyticsPageView } from './analytics';
 
-type AppRoute = 'overview' | 'observatory';
+type AppRoute = 'overview' | 'observatory' | 'privacy';
 
 function resolveRouteFromPath(pathname: string): AppRoute {
   const normalized = pathname.replace(/\/+$/, '') || '/';
   if (normalized === '/research' || normalized === '/research/dashboard') {
     return 'observatory';
+  }
+  if (normalized === '/privacy' || normalized === '/privacy-policy') {
+    return 'privacy';
   }
   return 'overview';
 }
@@ -32,7 +36,18 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
-  const navigateTo = (path: '/' | '/research' | '/research/dashboard') => {
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    if (route === 'privacy') {
+      document.title = 'Privacy Policy | Agentic Research Kit (ARK)';
+    } else if (route === 'observatory') {
+      document.title = 'Live Observatory | Agentic Research Kit (ARK)';
+    } else {
+      document.title = 'Agentic Research Kit (ARK) | Telemetry & Routing Observatory';
+    }
+  }, [route]);
+
+  const navigateTo = (path: '/' | '/research' | '/research/dashboard' | '/privacy') => {
     if (typeof window !== 'undefined') {
       window.history.pushState({}, '', path);
       window.scrollTo({ top: 0, behavior: 'auto' });
@@ -40,6 +55,15 @@ export const App: React.FC = () => {
     }
     setRoute(resolveRouteFromPath(path));
   };
+
+  if (route === 'privacy') {
+    return (
+      <PrivacyPolicy
+        onNavigateHome={() => navigateTo('/')}
+        onNavigateObservatory={() => navigateTo('/research')}
+      />
+    );
+  }
 
   if (route === 'observatory') {
     return (
@@ -448,6 +472,16 @@ export const App: React.FC = () => {
               className="text-[#A8C7FA] hover:underline"
             >
               Live Dashboard
+            </a>
+            <a
+              href="/privacy"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo('/privacy');
+              }}
+              className="hover:text-[#F1F3F4] hover:underline"
+            >
+              Privacy Policy
             </a>
           </nav>
         </div>

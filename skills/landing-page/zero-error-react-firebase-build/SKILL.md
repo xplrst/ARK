@@ -13,7 +13,7 @@ description: "Enforces strict TypeScript, zero-warning ESLint, clean Vite/Rolldo
    - Forbid `any` type escapes, unused imports/variables, and unguarded hook dependencies.
 2. **Production Bundler & Firebase Hosting Readiness:**
    - Ensure `npm run build` (`vite build`) completes with zero bundler or chunk-size warnings (`< 500 kB` per JS chunk via deterministic vendor splitting: `vendor-react`, `vendor-firebase`, `vendor-icons`).
-   - Maintain `firebase.json` with `hosting.public = "dist"`, SPA fallback rewrites (`** -> /index.html`), same-origin framing headers (`X-Frame-Options: SAMEORIGIN`), and `firestore.rules` wiring.
+   - Maintain `firebase.json` with `hosting.public = "dist"`, SPA fallback rewrites (`** -> /index.html`), same-origin framing headers (`X-Frame-Options: SAMEORIGIN`), `firestore.rules` wiring, and verified static essentials (`assets/favicon/` SVG/ICO/PNG/WebP icons copied to `dist/assets/favicon/`, `public/robots.txt`, `public/sitemap.xml`, plus footer-linked `/privacy` route).
 3. **Firebase v9+ Modular SDK Hygiene:**
    - Use tree-shakeable modular imports only (`firebase/app`, `firebase/auth`, `firebase/firestore`, lazy `isSupported()` + dynamic `import('firebase/analytics')`)—never legacy `firebase/compat/*`.
    - Keep secrets out of client bundles and verify `.gitignore` excludes `.env*`, `node_modules/`, `dist/`, and `.firebase/`.

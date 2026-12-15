@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Agentic Research Kit (ARK) Routing Observatory Icon">
+  <!-- [TOKEN: --md-sys-color-background & --md-sys-color-outline-variant] -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#0B0C0E" stroke="#23252A" stroke-width="2" />
+  <rect x="7" y="7" width="50" height="50" rx="10" fill="#131314" />
+  <!-- Tiered routing vector edges -->
+  <path
+    d="M19 32 L34 20 L46 20 M19 32 L34 44 L46 44 M19 32 L46 32"
+    fill="none"
+    stroke="#3C4043"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M19 32 L34 20 L46 20"
+    fill="none"
+    stroke="#A8C7FA"
+    stroke-width="3.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- [TOKEN: --md-sys-color-primary, --md-sys-color-secondary, --md-sys-color-tertiary] -->
+  <circle cx="19" cy="32" r="5.5" fill="#A8C7FA" />
+  <circle cx="46" cy="20" r="4.75" fill="#7FCFFF" />
+  <circle cx="46" cy="32" r="4.25" fill="#A8C7FA" />
+  <circle cx="46" cy="44" r="4.75" fill="#6DD58C" />
+</svg>

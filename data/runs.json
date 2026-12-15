@@ -87,8 +87,8 @@
           "selected": true,
           "match_score": 0.92,
           "rejection_reason": null,
-          "token_weight": 352,
-          "skill_sha256": "b010cc38ef22"
+          "token_weight": 532,
+          "skill_sha256": "a241f4a2a333"
         },
         {
           "skill_id": "lighthouse-100-performance",
@@ -96,8 +96,8 @@
           "selected": true,
           "match_score": 0.92,
           "rejection_reason": null,
-          "token_weight": 319,
-          "skill_sha256": "b6e8cad2891f"
+          "token_weight": 361,
+          "skill_sha256": "dd48d5704eee"
         },
         {
           "skill_id": "npm-dependency-hygiene",
@@ -200,8 +200,8 @@
           "selected": true,
           "match_score": 0.92,
           "rejection_reason": null,
-          "token_weight": 319,
-          "skill_sha256": "b6e8cad2891f"
+          "token_weight": 361,
+          "skill_sha256": "dd48d5704eee"
         },
         {
           "skill_id": "zero-error-nextjs-firebase-build",
@@ -209,8 +209,8 @@
           "selected": true,
           "match_score": 0.91,
           "rejection_reason": null,
-          "token_weight": 565,
-          "skill_sha256": "0a619b9b2dcf"
+          "token_weight": 582,
+          "skill_sha256": "16ae7ec570dd"
         }
       ]
     },
@@ -345,8 +345,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 565,
-        "skill_sha256": "0a619b9b2dcf",
+        "token_weight": 582,
+        "skill_sha256": "16ae7ec570dd",
         "match_score": 0.97,
         "selected": true
       }
@@ -758,8 +758,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 565,
-        "skill_sha256": "0a619b9b2dcf",
+        "token_weight": 582,
+        "skill_sha256": "16ae7ec570dd",
         "match_score": 0.96,
         "selected": true
       },
@@ -837,8 +837,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 565,
-        "skill_sha256": "0a619b9b2dcf",
+        "token_weight": 582,
+        "skill_sha256": "16ae7ec570dd",
         "match_score": 0.96,
         "selected": true
       },
@@ -901,8 +901,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 565,
-        "skill_sha256": "0a619b9b2dcf",
+        "token_weight": 582,
+        "skill_sha256": "16ae7ec570dd",
         "match_score": 0.96,
         "selected": true
       },
@@ -980,8 +980,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 565,
-        "skill_sha256": "0a619b9b2dcf",
+        "token_weight": 582,
+        "skill_sha256": "16ae7ec570dd",
         "match_score": 0.96,
         "selected": true
       },
@@ -1059,8 +1059,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 565,
-        "skill_sha256": "0a619b9b2dcf",
+        "token_weight": 582,
+        "skill_sha256": "16ae7ec570dd",
         "match_score": 0.96,
         "selected": true
       },
@@ -1132,8 +1132,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 565,
-        "skill_sha256": "0a619b9b2dcf",
+        "token_weight": 582,
+        "skill_sha256": "16ae7ec570dd",
         "match_score": 0.21,
         "selected": false,
         "rejection_reason": "Icon color update only"
@@ -1202,8 +1202,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 565,
-        "skill_sha256": "0a619b9b2dcf",
+        "token_weight": 582,
+        "skill_sha256": "16ae7ec570dd",
         "match_score": 0.96,
         "selected": true
       },
@@ -1281,8 +1281,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 565,
-        "skill_sha256": "0a619b9b2dcf",
+        "token_weight": 582,
+        "skill_sha256": "16ae7ec570dd",
         "match_score": 0.96,
         "selected": true
       },
@@ -1351,8 +1351,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 565,
-        "skill_sha256": "0a619b9b2dcf",
+        "token_weight": 582,
+        "skill_sha256": "16ae7ec570dd",
         "match_score": 0.96,
         "selected": true
       },
@@ -1448,8 +1448,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 565,
-        "skill_sha256": "0a619b9b2dcf",
+        "token_weight": 582,
+        "skill_sha256": "16ae7ec570dd",
         "match_score": 0.96,
         "selected": true
       },
@@ -1542,8 +1542,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 565,
-        "skill_sha256": "0a619b9b2dcf",
+        "token_weight": 582,
+        "skill_sha256": "16ae7ec570dd",
         "match_score": 0.96,
         "selected": true
       },
@@ -1636,8 +1636,8 @@
         "kind": "skill",
         "name": "skills/landing-page/seo-geo-structured-data/SKILL.md",
         "skill_path": "skills/landing-page/seo-geo-structured-data/SKILL.md",
-        "token_weight": 352,
-        "skill_sha256": "b010cc38ef22",
+        "token_weight": 532,
+        "skill_sha256": "a241f4a2a333",
         "match_score": 0.96,
         "selected": true
       },
@@ -1800,8 +1800,8 @@
         "kind": "skill",
         "name": "skills/ark/documentation-changelog-maintainer/SKILL.md",
         "skill_path": "skills/ark/documentation-changelog-maintainer/SKILL.md",
-        "token_weight": 880,
-        "skill_sha256": "5d4cd0fb62a6",
+        "token_weight": 1026,
+        "skill_sha256": "0a64e7c14ba0",
         "match_score": 0.96,
         "selected": true
       },
@@ -1903,8 +1903,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
-        "token_weight": 624,
-        "skill_sha256": "e27afa519cd3",
+        "token_weight": 673,
+        "skill_sha256": "faacec84f266",
         "match_score": 0.96,
         "selected": true
       },
@@ -1991,8 +1991,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
-        "token_weight": 624,
-        "skill_sha256": "e27afa519cd3",
+        "token_weight": 673,
+        "skill_sha256": "faacec84f266",
         "match_score": 0.96,
         "selected": true
       },
@@ -2000,8 +2000,8 @@
         "kind": "skill",
         "name": "skills/landing-page/lighthouse-100-perf/SKILL.md",
         "skill_path": "skills/landing-page/lighthouse-100-perf/SKILL.md",
-        "token_weight": 223,
-        "skill_sha256": "00940360abc6",
+        "token_weight": 243,
+        "skill_sha256": "c6f44b3d1acc",
         "match_score": 0.96,
         "selected": true
       },
@@ -2170,8 +2170,8 @@
         "kind": "skill",
         "name": "skills/ark/documentation-changelog-maintainer/SKILL.md",
         "skill_path": "skills/ark/documentation-changelog-maintainer/SKILL.md",
-        "token_weight": 880,
-        "skill_sha256": "5d4cd0fb62a6",
+        "token_weight": 1026,
+        "skill_sha256": "0a64e7c14ba0",
         "match_score": 0.96,
         "selected": true
       },
@@ -2258,8 +2258,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
-        "token_weight": 624,
-        "skill_sha256": "e27afa519cd3",
+        "token_weight": 673,
+        "skill_sha256": "faacec84f266",
         "match_score": 0.96,
         "selected": true
       },
@@ -2267,8 +2267,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 565,
-        "skill_sha256": "0a619b9b2dcf",
+        "token_weight": 582,
+        "skill_sha256": "16ae7ec570dd",
         "match_score": 0.96,
         "selected": true
       },
@@ -2346,8 +2346,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
-        "token_weight": 624,
-        "skill_sha256": "e27afa519cd3",
+        "token_weight": 673,
+        "skill_sha256": "faacec84f266",
         "match_score": 0.96,
         "selected": true
       },
@@ -2355,8 +2355,8 @@
         "kind": "skill",
         "name": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
         "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
-        "token_weight": 565,
-        "skill_sha256": "0a619b9b2dcf",
+        "token_weight": 582,
+        "skill_sha256": "16ae7ec570dd",
         "match_score": 0.96,
         "selected": true
       },
@@ -2389,6 +2389,261 @@
       "cost_usd": null,
       "estimated_cost_usd": null,
       "pre_flight_estimate": 2774,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261215_favicon_seo_privacy_29",
+    "timestamp": "2026-12-15T19:01:17.591Z",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_2",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "Frontend_Landing_Architect",
+    "selected_skill_path": "skills/landing-page/seo-geo-structured-data/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "d12e3046c0bb50ae853ee7268b4c55a68bcaf8db41cec67bcbd5920e995be4c9",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "Frontend_Landing_Architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Technical_Copywriter",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Systems_Architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Research_Assistant",
+        "match_score": 0.18,
+        "selected": false,
+        "rejection_reason": "Site icons, crawlability, Privacy Policy route, and SEO/documentation skill governance updates"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/landing-page/seo-geo-structured-data/SKILL.md",
+        "skill_path": "skills/landing-page/seo-geo-structured-data/SKILL.md",
+        "token_weight": 532,
+        "skill_sha256": "a241f4a2a333",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/ark/documentation-changelog-maintainer/SKILL.md",
+        "skill_path": "skills/ark/documentation-changelog-maintainer/SKILL.md",
+        "token_weight": 1026,
+        "skill_sha256": "0a64e7c14ba0",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/landing-page/lighthouse-100/SKILL.md",
+        "skill_path": "skills/landing-page/lighthouse-100/SKILL.md",
+        "token_weight": 361,
+        "skill_sha256": "dd48d5704eee",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/ark/manuscript_table_synthesizer/SKILL.md",
+        "skill_path": "skills/ark/manuscript_table_synthesizer/SKILL.md",
+        "token_weight": 504,
+        "skill_sha256": "ac650c96c6dd",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "Site SEO/icon/privacy deliverables rather than ablation table export"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 2951,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261215_favicon_sizes_webp_30",
+    "timestamp": "2026-12-15T19:07:38.263Z",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_1",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "Frontend_Landing_Architect",
+    "selected_skill_path": "skills/landing-page/seo-geo-structured-data/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "2cc442c500c715a4dfee97c0faa82b723a3f5f37babdf8e3fe261a0c01b0444d",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "Frontend_Landing_Architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Research_Assistant",
+        "match_score": 0.12,
+        "selected": false,
+        "rejection_reason": "Multi-size favicon PNG and WebP asset export only"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/landing-page/seo-geo-structured-data/SKILL.md",
+        "skill_path": "skills/landing-page/seo-geo-structured-data/SKILL.md",
+        "token_weight": 532,
+        "skill_sha256": "a241f4a2a333",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/landing-page/lighthouse-100/SKILL.md",
+        "skill_path": "skills/landing-page/lighthouse-100/SKILL.md",
+        "token_weight": 361,
+        "skill_sha256": "dd48d5704eee",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/ark/routing_ablation_analyzer/SKILL.md",
+        "skill_path": "skills/ark/routing_ablation_analyzer/SKILL.md",
+        "token_weight": 599,
+        "skill_sha256": "3ee401d14591",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "Static icon asset export with no ablation run"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 2273,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261215_restructure_assets_31",
+    "timestamp": "2026-12-15T19:13:12.241Z",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_2",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "Frontend_Landing_Architect",
+    "selected_skill_path": "skills/landing-page/seo-geo-structured-data/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "24051cdb2a627fe742725cc0f33e12eb5ae74eceb82df15806f01351ddfa1b98",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "Frontend_Landing_Architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Systems_Architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Research_Assistant",
+        "match_score": 0.15,
+        "selected": false,
+        "rejection_reason": "Asset directory restructuring and reference path synchronization only"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/landing-page/seo-geo-structured-data/SKILL.md",
+        "skill_path": "skills/landing-page/seo-geo-structured-data/SKILL.md",
+        "token_weight": 532,
+        "skill_sha256": "a241f4a2a333",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
+        "skill_path": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
+        "token_weight": 673,
+        "skill_sha256": "faacec84f266",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/ark/documentation-changelog-maintainer/SKILL.md",
+        "skill_path": "skills/ark/documentation-changelog-maintainer/SKILL.md",
+        "token_weight": 1026,
+        "skill_sha256": "0a64e7c14ba0",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/ark/manuscript_table_synthesizer/SKILL.md",
+        "skill_path": "skills/ark/manuscript_table_synthesizer/SKILL.md",
+        "token_weight": 504,
+        "skill_sha256": "ac650c96c6dd",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "Asset refactoring rather than manuscript table export"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 3599,
       "telemetry_status": "pending"
     },
     "kill_switch": {

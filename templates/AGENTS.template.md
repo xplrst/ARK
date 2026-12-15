@@ -15,7 +15,7 @@
    - Keep unmeasured `usageMetadata` token fields explicitly `null` (`telemetry_status: "pending"`).
 4. **Identical Cross-Project Export (`runs.json` / `runs.jsonl`):** Sync traces via `node agentic-research-kit/scripts/sync-telemetry.mjs` so local views and the central `/research/dashboard` observatory consume byte-identical JSON/NDJSON schemas.
 5. **Centralized Design & Tag Management (`/DESIGN.md` → `/theme.ts` & `/analytics.ts`):** Keep visual tokens centralized in `/theme.ts` and tag manager / analytics scripts centralized in `/analytics.ts` (one deduplicated `<head>` injection per page).
-6. **Changelog & Reference Documentation Sync:** Maintain `/CHANGELOG.md` using [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) (`Added`, `Changed`, `Fixed`, `Security`) and keep `README.md`, `AGENTS.md`, and `DESIGN.md` synchronized with shipped code.
+6. **Changelog, SEO & Compliance Sync:** Maintain `/CHANGELOG.md` using [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) (`Added`, `Changed`, `Fixed`, `Security`), keep `README.md`, `AGENTS.md`, and `DESIGN.md` synchronized with shipped code, and maintain `/assets/favicon/` (`favicon.svg`, `favicon.ico`), `/public/robots.txt`, `/public/sitemap.xml`, and a footer-linked `/privacy` Privacy Policy page matching active routes and `/analytics.ts` disclosures.
 
 ---
 
@@ -28,8 +28,9 @@
 | `Research_Assistant` | Paired routing ablations (`markdown` vs. `xml` vs. `skill_md`), reasoning cost isolation, `[PENDING_RUN]` hygiene | `route_3` | `skills/ark/routing_ablation_analyzer/SKILL.md`<br>`skills/ark/skill_pruning_auditor/SKILL.md`<br>`skills/ark/manuscript_table_synthesizer/SKILL.md` |
 | `Portability_Architect` | `runs.json` / `runs.jsonl` v1.0 schema integrity, `airk.config.json`, cross-repo merge & kill-switch compliance | `route_2` | `skills/ark/telemetry-portability/SKILL.md` |
 | `Data_Visualization_Engineer` | Standalone ARK dashboard (`research-dashboard/`), M3 dark tokens (`/theme.ts` + `styles/tokens.css`), native SVG charts | `route_2` | `skills/ark/research-dashboard/SKILL.md` |
-| `Technical_Copywriter` | `CHANGELOG.md` release tracking, README/reference documentation sync, and humanized overview copy | `route_1`–`route_2` | `skills/ark/documentation-changelog-maintainer/SKILL.md`<br>`skills/landing-page/copywriting/SKILL.md` |
-| `Security_Quality_Guard` | Zero-error TypeScript/lint, dependency hygiene, secret redaction | `route_1`–`route_2` | `skills/landing-page/npm-dependency-hygiene/SKILL.md` |
+| `Frontend_Landing_Architect` | Landing UX, Lighthouse 100, SEO/GEO crawlability (`favicon.svg`, `favicon.ico`, `robots.txt`, `sitemap.xml`), and `/privacy` page | `route_2` | `skills/landing-page/seo-geo-structured-data/SKILL.md`<br>`skills/landing-page/lighthouse-100/SKILL.md` |
+| `Technical_Copywriter` | `CHANGELOG.md` release tracking, README/reference docs, Privacy Policy disclosures, and humanized overview copy | `route_1`–`route_2` | `skills/ark/documentation-changelog-maintainer/SKILL.md`<br>`skills/landing-page/copywriting/SKILL.md` |
+| `Security_Quality_Guard` | Zero-error TypeScript/lint, zero `EBADENGINE` / `allowScripts` hygiene, secret redaction | `route_1`–`route_2` | `skills/landing-page/npm-package-maintainability/SKILL.md`<br>`skills/landing-page/npm-dependency-hygiene/SKILL.md` |
 
 ---
 

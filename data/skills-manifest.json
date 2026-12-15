@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-15T18:39:39.663Z",
+  "generated_at": "2026-12-15T19:13:12.337Z",
   "project_tag": "personal-site",
   "skill_count": 36,
   "aliases": {
@@ -53,12 +53,12 @@
       "skill_id": "documentation-changelog-maintainer",
       "category": "ark",
       "owner_persona": "Technical_Copywriter",
-      "description": "Maintain root CHANGELOG.md using Keep a Changelog + SemVer 2.0.0 standards and keep reference documentation (README.md, AGENTS.md, DESIGN.md, TELEMETRY_SETUP.md) synchronized after code, skill, or version changes.",
-      "bytes": 3343,
-      "chars": 3343,
-      "token_weight": 880,
-      "sha256": "5d4cd0fb62a6954571025b51b6622a813d7dae9b7d0075f87d88be28c6a18eed",
-      "updated_at": "2026-12-15T18:38:00.437Z"
+      "description": "Maintain root CHANGELOG.md using Keep a Changelog + SemVer 2.0.0 standards and keep reference documentation (README.md, AGENTS.md, DESIGN.md, docs/TELEMETRY_SETUP.md), crawl files (robots.txt, sitemap.xml, favicon.ico/svg), and Privacy Policy disclosures synchronized after code, route, analytics, or skill changes.",
+      "bytes": 3898,
+      "chars": 3898,
+      "token_weight": 1026,
+      "sha256": "0a64e7c14ba0604358a83abb58e26f760096c5414f259903fb4c04113645b3ab",
+      "updated_at": "2026-12-15T19:12:36.874Z"
     },
     {
       "skill_path": "skills/ark/manuscript_table_synthesizer/SKILL.md",
@@ -258,11 +258,11 @@
       "category": "landing-page",
       "owner_persona": "Frontend_Landing_Architect",
       "description": "Eliminates render-blocking assets, layout shift (CLS = 0), main-thread bloat, and unoptimized media to maintain 100/100 Lighthouse.",
-      "bytes": 847,
-      "chars": 847,
-      "token_weight": 223,
-      "sha256": "00940360abc606763a981812431bbc641ff70c9af1a1a3bcce7624210afaee0c",
-      "updated_at": "2026-12-15T18:38:00.443Z"
+      "bytes": 922,
+      "chars": 922,
+      "token_weight": 243,
+      "sha256": "c6f44b3d1acc4afae9a01482643755ee93ffea6e0f32fa8e689db796f673b8dd",
+      "updated_at": "2026-12-15T19:00:40.143Z"
     },
     {
       "skill_path": "skills/landing-page/lighthouse-100/SKILL.md",
@@ -270,11 +270,11 @@
       "category": "landing-page",
       "owner_persona": "Frontend_Landing_Architect",
       "description": "Protects 100/100 Lighthouse scores across Performance, Accessibility, Best Practices, and SEO on a statically exported Next.js site.",
-      "bytes": 1212,
-      "chars": 1212,
-      "token_weight": 319,
-      "sha256": "b6e8cad2891f72f1ea61b5cfc044d014efa21fbb53c92e5b7cc6d519193f3963",
-      "updated_at": "2026-12-15T18:38:00.493Z"
+      "bytes": 1371,
+      "chars": 1371,
+      "token_weight": 361,
+      "sha256": "dd48d5704eeeafef043682f1777fcdfa7b1eb23eb0b606abadaffeaefaf4b3ec",
+      "updated_at": "2026-12-15T19:12:35.872Z"
     },
     {
       "skill_path": "skills/landing-page/m3-design-md-token-bridge/SKILL.md",
@@ -378,11 +378,11 @@
       "category": "landing-page",
       "owner_persona": "Frontend_Landing_Architect",
       "description": "Crafts semantic HTML5 landmarks, canonical metadata, JSON-LD structured data, and concise GEO answer blocks.",
-      "bytes": 956,
-      "chars": 956,
-      "token_weight": 252,
-      "sha256": "72de26b5172cedf547e2f88bc9ed5c9c76257e3e3837e9557eaad925bf72d80b",
-      "updated_at": "2026-12-15T18:38:00.487Z"
+      "bytes": 1091,
+      "chars": 1091,
+      "token_weight": 288,
+      "sha256": "fdf193c1fb1fe37fa96e54f179674c86157beaa8cf927204abb52a8eac545158",
+      "updated_at": "2026-12-15T19:00:36.342Z"
     },
     {
       "skill_path": "skills/landing-page/seo-geo-structured-data/SKILL.md",
@@ -390,11 +390,11 @@
       "category": "landing-page",
       "owner_persona": "Frontend_Landing_Architect",
       "description": "Implements semantic HTML, Next.js static metadata, JSON-LD structured data, and Generative Engine Optimization (GEO) answer blocks for search and AI retrieval.",
-      "bytes": 1336,
-      "chars": 1336,
-      "token_weight": 352,
-      "sha256": "b010cc38ef22a8fb0839311582b2290f9d8d56f6662a5350ba804367b1a845d9",
-      "updated_at": "2026-12-15T18:38:00.442Z"
+      "bytes": 2020,
+      "chars": 2018,
+      "token_weight": 532,
+      "sha256": "a241f4a2a333064380878455a2d5f9ea386c07e78fc655d9a54942092ca5130b",
+      "updated_at": "2026-12-15T19:12:33.817Z"
     },
     {
       "skill_path": "skills/landing-page/spa-to-scale-react/SKILL.md",
@@ -462,11 +462,11 @@
       "category": "landing-page",
       "owner_persona": "Systems_Architect",
       "description": "Enforces strict TypeScript compilation, zero-warning ESLint rules, and clean Next.js static export builds ready for Firebase Hosting deployment.",
-      "bytes": 2145,
-      "chars": 2145,
-      "token_weight": 565,
-      "sha256": "0a619b9b2dcff61cf35b0df67fa6c64a7ecf6b6cffcb851148430291437ee263",
-      "updated_at": "2026-12-15T18:38:04.450Z"
+      "bytes": 2209,
+      "chars": 2209,
+      "token_weight": 582,
+      "sha256": "16ae7ec570dd79c7d73626c4889f2f5a8b009e1798cb975148d5c40dcffecdba",
+      "updated_at": "2026-12-15T19:00:49.993Z"
     },
     {
       "skill_path": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
@@ -474,11 +474,11 @@
       "category": "landing-page",
       "owner_persona": "Systems_Architect",
       "description": "Enforces strict TypeScript, zero-warning ESLint, clean Vite/Rolldown bundle splitting, Firebase v9+ modular hygiene, Hosting config, and zero-CVE builds.",
-      "bytes": 2372,
-      "chars": 2370,
-      "token_weight": 624,
-      "sha256": "e27afa519cd30ec2d6af5011e098e3626d212b11d92b60822c43b3e5a45a959b",
-      "updated_at": "2026-12-15T18:38:02.853Z"
+      "bytes": 2556,
+      "chars": 2554,
+      "token_weight": 673,
+      "sha256": "faacec84f26653e3309b8227045c355b719ad161783be26407bff7aedabbb44a",
+      "updated_at": "2026-12-15T19:12:34.703Z"
     }
   ]
 }
