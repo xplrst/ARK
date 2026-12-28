@@ -2,8 +2,76 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Zero-trust Spark Plan baseline: ARK relies strictly on static hosting and JSON/NDJSON assets.
-    // Explicit authenticated collection rules must be authored before enabling any Firestore reads/writes.
+    // -------------------------------------------------------------------------
+    // ARK Multi-Project Telemetry Rules (Spark Plan Compliant)
+    // -------------------------------------------------------------------------
+    // Topology 1 (Default — Direct Read-Only Sanitized Telemetry):
+    //   Exposes ONLY sanitized routing metadata (`prompt_hash` SHA-256 only;
+    //   zero raw prompts, API keys, bearer tokens, or PII) under `ark_meta/*`
+    //   and `ark_runs/*`. Browser writes are strictly denied.
+    //
+    // Topology 3 (Optional Switch — Private Hub-and-Spoke with Google Auth):
+    //   To lock down reads behind a single Google login on the Hub project,
+    //   replace `canReadTelemetry()` below with `isHubAdmin()` and set your
+    //   verified admin email in the allowlist.
+    // -------------------------------------------------------------------------
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isHubAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in ['Herrinma@gmail.com'];
+    }
+
+    function canReadTelemetry() {
+      // Public read-only for Topology 1 sanitized telemetry (no login friction across projects).
+      // Switch to `return isHubAdmin();` when running strictly private Topology 3 Hub mode.
+      return true;
+    }
+
+    // Topology 1: Root `ark_meta` (`sync_state`, `skills_manifest`)
+    match /ark_meta/{docId} {
+      allow get: if canReadTelemetry() && docId in ['sync_state', 'skills_manifest'];
+      allow list: if false;
+      allow write: if false;
+    }
+
+    // Topology 1: Root `ark_runs` (sanitized RoutingRunRecord v1.0 traces)
+    match /ark_runs/{runId} {
+      allow get: if canReadTelemetry() && isValidId(runId);
+      allow list: if canReadTelemetry() && request.query.limit <= 250;
+      allow write: if false;
+    }
+
+    // Topology 3: Hub-and-Spoke mirrored satellite projects (`projects/{projectId}/...`)
+    match /projects/{projectId} {
+      allow get: if (canReadTelemetry() || isHubAdmin()) && isValidId(projectId);
+      allow list: if (canReadTelemetry() || isHubAdmin()) && request.query.limit <= 100;
+      allow write: if false;
+
+      match /ark_meta/{docId} {
+        allow get: if (canReadTelemetry() || isHubAdmin())
+          && isValidId(projectId)
+          && docId in ['sync_state', 'skills_manifest'];
+        allow list: if false;
+        allow write: if false;
+      }
+
+      match /ark_runs/{runId} {
+        allow get: if (canReadTelemetry() || isHubAdmin())
+          && isValidId(projectId)
+          && isValidId(runId);
+        allow list: if (canReadTelemetry() || isHubAdmin())
+          && isValidId(projectId)
+          && request.query.limit <= 250;
+        allow write: if false;
+      }
+    }
+
+    // Zero-trust deny-all default for everything else
     match /{document=**} {
       allow read, write: if false;
     }

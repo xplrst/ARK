@@ -2833,5 +2833,105 @@
       "triggered": false
     },
     "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261228_firestore_multi_project_hub_34",
+    "timestamp": "2026-12-28T18:31:08.259Z",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_3",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "Portability_Architect",
+    "selected_skill_path": "skills/ark/research-dashboard/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "8740b3147b323495aab3fefce80eb0598212b095ca46d8e6475e89fdeb1e3451",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "Portability_Architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Data_Visualization_Engineer",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Integrations_Firebase_Architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Security_Quality_Guard",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Research_Assistant",
+        "match_score": 0.18,
+        "selected": false,
+        "rejection_reason": "Firestore schema blueprint, rules, converter CLI, and multi-project adapter build only"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/ark/research-dashboard/SKILL.md",
+        "skill_path": "skills/ark/research-dashboard/SKILL.md",
+        "token_weight": 2719,
+        "skill_sha256": "33d8bf20906f",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/ark/telemetry-portability/SKILL.md",
+        "skill_path": "skills/ark/telemetry-portability/SKILL.md",
+        "token_weight": 2281,
+        "skill_sha256": "e5514554ef05",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/landing-page/spark-quota-guard/SKILL.md",
+        "skill_path": "skills/landing-page/spark-quota-guard/SKILL.md",
+        "token_weight": 344,
+        "skill_sha256": "6cceeb7556a0",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/ark/manuscript_table_synthesizer/SKILL.md",
+        "skill_path": "skills/ark/manuscript_table_synthesizer/SKILL.md",
+        "token_weight": 504,
+        "skill_sha256": "ac650c96c6dd",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "No manuscript table export requested"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 6744,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
   }
 ]

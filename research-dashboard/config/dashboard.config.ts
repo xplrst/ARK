@@ -10,6 +10,11 @@
  *   build time via `VITE_ARK_*` (with `VITE_RESEARCH_*` backward compatibility).
  */
 
+import type {
+  FirestoreHubDefaults,
+  FirestoreProjectProfile,
+} from '../lib/firestoreAdapter';
+
 export interface ResearchDashboardConfig {
   projectTitle: string;
   projectSubtitle: string;
@@ -28,6 +33,10 @@ export interface ResearchDashboardConfig {
   projectLabels: Record<string, string>;
   /** Optional path rename map merged before `skills-manifest.json` aliases */
   skillPathAliases: Record<string, string>;
+  /** Optional central Hub Firebase config defaults for Topology 3 (`hub` mode) */
+  firestoreHub?: FirestoreHubDefaults;
+  /** Optional pre-configured satellite projects (Topology 1 `direct` or Topology 3 `hub`) */
+  firestoreProjects: FirestoreProjectProfile[];
   /** Optional runtime CSS custom property overrides synced onto `:root` */
   themeOverrides?: Partial<Record<string, string>>;
 }
@@ -101,5 +110,21 @@ export const DASHBOARD_CONFIG: ResearchDashboardConfig = {
    * When using `skills-manifest.json`, aliases in the manifest merge automatically.
    */
   skillPathAliases: {},
+  /**
+   * Optional central Hub Firebase defaults for Topology 3 (`hub` mode).
+   * Populated via build-time `VITE_ARK_HUB_PROJECT_ID` (left blank when unused).
+   */
+  firestoreHub: metaEnv.VITE_ARK_HUB_PROJECT_ID
+    ? {
+        projectId: metaEnv.VITE_ARK_HUB_PROJECT_ID,
+        databaseId: metaEnv.VITE_ARK_HUB_DATABASE_ID || undefined,
+        apiKey: metaEnv.VITE_ARK_HUB_API_KEY || undefined,
+      }
+    : undefined,
+  /**
+   * Optional pre-configured Firestore project profiles (Topology 1 `direct` or Topology 3 `hub`).
+   * Users can also add/edit/toggle connections interactively via the Firestore Projects drawer.
+   */
+  firestoreProjects: [],
   themeOverrides: DEFAULT_DASHBOARD_THEME_OVERRIDES,
 };

@@ -1,0 +1,92 @@
+{
+  "entities": {
+    "ArkSyncState": {
+      "title": "ARK Sync State",
+      "description": "Compact cursor document read first on every Refresh (1 read) to skip collection queries when no new traces exist.",
+      "type": "object",
+      "properties": {
+        "schema_version": { "type": "string", "maxLength": 16, "description": "Telemetry schema version (1.0)." },
+        "project_tag": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "run_count": { "type": "integer", "description": "Total normalized runs stored." },
+        "latest_run_timestamp": { "type": "string", "format": "date-time" },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "runs_sha256": { "type": "string", "minLength": 8, "maxLength": 64, "pattern": "^[a-f0-9]+$" }
+      },
+      "required": ["schema_version", "project_tag", "run_count", "updated_at"]
+    },
+    "ArkSkillsManifest": {
+      "title": "ARK Skills Manifest",
+      "description": "Compact skill catalog holding token weights, SHA-256 digests, and path alias mappings.",
+      "type": "object",
+      "properties": {
+        "schema_version": { "type": "string", "maxLength": 16 },
+        "generated_at": { "type": "string", "format": "date-time" },
+        "project_tag": { "type": "string", "maxLength": 80 },
+        "skill_count": { "type": "integer" },
+        "aliases": { "type": "object" },
+        "skills": { "type": "array", "description": "Bounded catalog entries (split to subcollection if >500 skills)." }
+      },
+      "required": ["schema_version", "generated_at", "skill_count"]
+    },
+    "ArkRunRecord": {
+      "title": "ARK Routing Run Record",
+      "description": "Sanitized single-execution agent routing trace (zero raw prompts, API keys, or PII).",
+      "type": "object",
+      "properties": {
+        "schema_version": { "type": "string", "maxLength": 16 },
+        "run_id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "project_tag": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "timestamp_iso": { "type": "string", "maxLength": 64 },
+        "updated_at": { "type": "string", "format": "date-time" },
+        "mode": { "type": "string", "maxLength": 64 },
+        "architecture": { "type": "string", "maxLength": 64 },
+        "route_tier": { "type": "string", "maxLength": 32 },
+        "model_id": { "type": "string", "maxLength": 80 },
+        "selected_persona": { "type": "string", "maxLength": 128 },
+        "selected_skill_path": { "type": "string", "maxLength": 256 },
+        "experiment_cohort": { "type": "string", "maxLength": 80 },
+        "prompt_hash": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "candidates_evaluated": { "type": "array", "description": "Bounded <= 50 candidate evaluations." },
+        "tokens": { "type": "object" },
+        "kill_switch": { "type": "object" },
+        "latency_ms": { "type": "number" }
+      },
+      "required": ["schema_version", "run_id", "project_tag", "timestamp", "tokens", "kill_switch"]
+    },
+    "ArkProjectSummary": {
+      "title": "ARK Project Registry Entry",
+      "description": "Metadata document representing a satellite project mirrored in Topology 3 Hub-and-Spoke mode.",
+      "type": "object",
+      "properties": {
+        "project_tag": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "display_name": { "type": "string", "maxLength": 120 },
+        "topology": { "type": "string", "enum": ["direct", "hub"] },
+        "updated_at": { "type": "string", "format": "date-time" }
+      },
+      "required": ["project_tag", "display_name", "updated_at"]
+    }
+  },
+  "firestore": {
+    "/ark_meta/{docId}": {
+      "schema": { "$ref": "#/entities/ArkSyncState" },
+      "description": "Topology 1 (Direct Project DB): holds sync_state cursor and skills_manifest metadata docs."
+    },
+    "/ark_runs/{runId}": {
+      "schema": { "$ref": "#/entities/ArkRunRecord" },
+      "description": "Topology 1 (Direct Project DB): canonical sanitized routing traces keyed by deterministic run_id."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/ArkProjectSummary" },
+      "description": "Topology 3 (Central Hub-and-Spoke): registry document per mirrored satellite project."
+    },
+    "/projects/{projectId}/ark_meta/{docId}": {
+      "schema": { "$ref": "#/entities/ArkSyncState" },
+      "description": "Topology 3 (Central Hub-and-Spoke): per-project sync_state cursor and skills_manifest."
+    },
+    "/projects/{projectId}/ark_runs/{runId}": {
+      "schema": { "$ref": "#/entities/ArkRunRecord" },
+      "description": "Topology 3 (Central Hub-and-Spoke): per-project canonical sanitized routing traces."
+    }
+  }
+}

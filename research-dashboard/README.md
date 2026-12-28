@@ -40,13 +40,15 @@ research-dashboard/
 │   ├── parser.ts                # JSONL/JSON parser, O(n) aggregator, CSV/MD/LaTeX exporters
 │   ├── pricing.ts               # Gemini 2.5 Flash/Pro/Flash-Lite USD & reasoning-cost math
 │   ├── tokenEstimator.ts        # Pre-flight Option A/B/C heuristic & calibration error math
+│   ├── firestoreAdapter.ts      # Zero-dep multi-project Firestore REST adapter (T1 Direct / T3 Hub)
 │   └── analytics.ts             # Opt-in GTM & canonical <link> HTML helper (OFF by default)
 ├── components/
 │   ├── KpiStrip.tsx
 │   ├── TierArchChart.tsx
 │   ├── CandidateMatrix.tsx
 │   ├── RunInspector.tsx
-│   └── OptionEstimatorPanel.tsx
+│   ├── OptionEstimatorPanel.tsx
+│   └── FirestoreSourcesPanel.tsx # Multi-project connections drawer (T1 ↔ T3 toggle & delta sync)
 ├── data/
 │   ├── fixtures.ts              # Synthetic Showcase Fixtures (explicitly labeled fallback)
 │   └── syncedSnapshot.ts        # Optional build-time offline snapshot (replaceable)

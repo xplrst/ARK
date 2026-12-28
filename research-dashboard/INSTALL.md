@@ -190,6 +190,43 @@ Deploy `research-dashboard/dist/` directly to Firebase Hosting, Netlify, Vercel,
 
 ---
 
+## Multi-Project Firestore Integration (Optional — Zero SDK Dependency)
+
+`research-dashboard` includes a built-in, zero-dependency Firestore REST v1 adapter (`lib/firestoreAdapter.ts`) that stays Spark Plan safe: **1 metadata read per unchanged project on Refresh**, bounded `limit: 250` delta queries (`updated_at > cursor`), zero polling, and zero live listeners.
+
+### Topology 1 — Direct Project DB (`direct`, Default)
+
+Add these read-only rules to each satellite project's `firestore.rules` (only for sanitized `prompt_hash` telemetry — never raw prompts or PII):
+
+```rules
+function isValidId(id) {
+  return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+}
+
+match /ark_meta/{docId} {
+  allow get: if docId in ['sync_state', 'skills_manifest'];
+  allow list, write: if false;
+}
+
+match /ark_runs/{runId} {
+  allow get: if isValidId(runId);
+  allow list: if request.query.limit <= 250;
+  allow write: if false;
+}
+```
+
+Then open **Projects** inside the dashboard, select **Topology 1 · Direct Project DB**, enter the satellite project's `projectId` (and optional `databaseId` / public `apiKey`), and click **Refresh**.
+
+### Topology 3 — Central Hub-and-Spoke (`hub`, Optional Pairing / Switch)
+
+To mirror satellite logs into one central Hub Firestore (using the exact same schema under `projects/{projectTag}/ark_meta/*` and `projects/{projectTag}/ark_runs/*`):
+
+1. Export/upload a satellite project's `runs.jsonl` into the Hub using `node scripts/export-to-firestore.mjs --topology hub --project <tag> --project-id <hub-id> --upload` (with `FIRESTORE_ACCESS_TOKEN`).
+2. Set `VITE_ARK_HUB_PROJECT_ID=<hub-id>` (optional) or click **Switch to Hub** on any row in the **Projects** drawer.
+3. For private Google-Auth-only Hub reads, lock `canReadTelemetry()` in the Hub's `firestore.rules` to `isHubAdmin()` and call `registerFirestoreAuthProvider()` from your host app.
+
+---
+
 ## Troubleshooting
 
 - **Dashboard shows "HTML document instead of NDJSON/JSON telemetry":** Your host SPA catch-all rewrite is intercepting `./data/runs.jsonl`. Ensure the static file exists at `<mount>/data/runs.jsonl` and is served before fallback rewrites.

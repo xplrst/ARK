@@ -1,13 +1,12 @@
 /**
- * [ARK APP: agentic-research-kit/research-dashboard/src/App.tsx]
+ * [ARK APP: research-dashboard/src/App.tsx]
  * Top-level decoupled Agentic Research Kit (`ARK`) telemetry workbench.
  *
- * Portability & non-Next.js compatibility:
- * - Resolves `./data/runs.jsonl`, `./data/runs.json`, and `./data/skills-manifest.json`
- *   relatively (`base: './'`) so the compiled bundle works identically on Next.js,
- *   React SPAs, Vanilla JS static servers, or Express subpaths (`/research`, `/research/dashboard`).
- * - Supports multi-project aggregation via `project_tag` filtering alongside
- *   `Live runs.jsonl` | `Showcase Fixtures` | `Load Local .jsonl/.json` switching.
+ * Data sources supported:
+ * - `Live runs.jsonl` (relative `./data/runs.jsonl` & `./data/skills-manifest.json`)
+ * - `Firestore Projects` (Topology 1 direct read-only + Topology 3 central hub delta sync on Refresh)
+ * - `Showcase Fixtures` (clearly labeled synthetic fallback)
+ * - `Local Upload` (client-side `.jsonl`/`.json` inspection)
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -18,6 +17,14 @@ import {
   SYNCED_RUNS_SHA256,
   SYNCED_SKILLS_MANIFEST,
 } from '../data/syncedSnapshot';
+import {
+  clearFirestoreProjectCache,
+  loadSavedFirestoreProjects,
+  saveFirestoreProjects,
+  syncFirestoreProjects,
+  type FirestoreProjectProfile,
+  type ProjectSyncStatus,
+} from '../lib/firestoreAdapter';
 import {
   aggregateRuns,
   computeSkillCoverage,
@@ -31,8 +38,9 @@ import { TierArchChart } from '../components/TierArchChart';
 import { CandidateMatrix } from '../components/CandidateMatrix';
 import { RunInspector, type RunInspectorFilters } from '../components/RunInspector';
 import { OptionEstimatorPanel } from '../components/OptionEstimatorPanel';
+import { FirestoreSourcesPanel } from '../components/FirestoreSourcesPanel';
 
-type DataSourceKind = 'live' | 'fixtures' | 'local';
+type DataSourceKind = 'live' | 'firestore' | 'fixtures' | 'local';
 
 function uniqueUrls(candidates: string[]): string[] {
   const seen = new Set<string>();
@@ -49,6 +57,7 @@ function uniqueUrls(candidates: string[]): string[] {
 export const App: React.FC = () => {
   const [sourceKind, setSourceKind] = useState<DataSourceKind>('live');
   const [liveRuns, setLiveRuns] = useState<RoutingRunRecord[]>([]);
+  const [firestoreRuns, setFirestoreRuns] = useState<RoutingRunRecord[]>([]);
   const [localRuns, setLocalRuns] = useState<RoutingRunRecord[]>([]);
   const [manifest, setManifest] = useState<SkillsManifest | null>(null);
   const [parseErrors, setParseErrors] = useState<ParseLineError[]>([]);
@@ -58,6 +67,17 @@ export const App: React.FC = () => {
   const [statusMessage, setStatusMessage] = useState<string>(
     `Fetching ${DASHBOARD_CONFIG.dataUrl}...`,
   );
+
+  // Multi-project Firestore state (Topology 1 direct & Topology 3 hub)
+  const [firestoreProfiles, setFirestoreProfiles] = useState<FirestoreProjectProfile[]>(() =>
+    typeof window !== 'undefined'
+      ? loadSavedFirestoreProjects(DASHBOARD_CONFIG.firestoreProjects)
+      : DASHBOARD_CONFIG.firestoreProjects,
+  );
+  const [firestoreStatuses, setFirestoreStatuses] = useState<ProjectSyncStatus[]>([]);
+  const [firestoreReadsUsed, setFirestoreReadsUsed] = useState<number>(0);
+  const [isSyncingFirestore, setIsSyncingFirestore] = useState<boolean>(false);
+  const [showFirestorePanel, setShowFirestorePanel] = useState<boolean>(false);
 
   const [filters, setFilters] = useState<RunInspectorFilters>({
     project: 'ALL',
@@ -78,6 +98,80 @@ export const App: React.FC = () => {
     for (const [token, value] of Object.entries(DASHBOARD_CONFIG.themeOverrides)) {
       if (value) rootStyle.setProperty(token, value);
     }
+  }, []);
+
+  const handleProfilesChange = useCallback((next: FirestoreProjectProfile[]) => {
+    setFirestoreProfiles(next);
+    saveFirestoreProjects(next);
+  }, []);
+
+  const runFirestoreSync = useCallback(
+    async (options?: { forceFull?: boolean; switchSource?: boolean }) => {
+      if (firestoreProfiles.length === 0) {
+        setShowFirestorePanel(true);
+        setStatusMessage('Add a Firestore project in the connections panel to sync remote traces.');
+        return;
+      }
+
+      setIsSyncingFirestore(true);
+      setFirestoreStatuses(
+        firestoreProfiles.map((p) => ({
+          profileId: p.id,
+          projectTag: p.projectTag,
+          displayName: p.displayName,
+          topology: p.topology,
+          state: p.enabled ? 'syncing' : 'disabled',
+          runCount: 0,
+          deltaCount: 0,
+          readsUsed: 0,
+          lastSyncedAt: null,
+          message: p.enabled ? 'Checking sync_state...' : 'Paused',
+        })),
+      );
+
+      try {
+        const aliases = {
+          ...DASHBOARD_CONFIG.skillPathAliases,
+          ...(manifest?.aliases ?? SYNCED_SKILLS_MANIFEST.aliases ?? {}),
+        };
+        const result = await syncFirestoreProjects({
+          profiles: firestoreProfiles,
+          hubDefaults: DASHBOARD_CONFIG.firestoreHub,
+          aliases,
+          forceFull: options?.forceFull ?? false,
+        });
+
+        setFirestoreRuns(result.runs);
+        setFirestoreStatuses(result.statuses);
+        setFirestoreReadsUsed(result.totalReadsUsed);
+
+        if (options?.switchSource !== false) {
+          setSourceKind('firestore');
+        }
+
+        const issueCount = result.statuses.filter(
+          (s) =>
+            s.state === 'rules_blocked' || s.state === 'quota_exceeded' || s.state === 'error',
+        ).length;
+        const deltaTotal = result.statuses.reduce((sum, s) => sum + s.deltaCount, 0);
+        const activeCount = result.statuses.filter((s) => s.state !== 'disabled').length;
+
+        setStatusMessage(
+          `Firestore synced ${result.runs.length} trace${result.runs.length === 1 ? '' : 's'} across ${activeCount} project${activeCount === 1 ? '' : 's'} (+${deltaTotal} delta · ${result.totalReadsUsed} read${result.totalReadsUsed === 1 ? '' : 's'}${issueCount > 0 ? ` · ${issueCount} warning${issueCount === 1 ? '' : 's'}` : ''}).`,
+        );
+      } finally {
+        setIsSyncingFirestore(false);
+      }
+    },
+    [firestoreProfiles, manifest],
+  );
+
+  const handleClearFirestoreCache = useCallback(() => {
+    clearFirestoreProjectCache();
+    setFirestoreRuns([]);
+    setFirestoreReadsUsed(0);
+    setFirestoreStatuses([]);
+    setStatusMessage('Cleared local Firestore delta cache.');
   }, []);
 
   const fetchLiveBundle = useCallback(async () => {
@@ -235,6 +329,11 @@ export const App: React.FC = () => {
   }, []);
 
   const handleRefresh = useCallback(async () => {
+    if (sourceKind === 'firestore') {
+      await runFirestoreSync({ forceFull: false, switchSource: true });
+      return;
+    }
+
     setFetchStatus('loading');
     try {
       const result = await fetchLiveBundle();
@@ -242,7 +341,19 @@ export const App: React.FC = () => {
     } catch (err) {
       applyFetchError(err);
     }
-  }, [fetchLiveBundle, applyFetchResult, applyFetchError]);
+
+    // Opportunistically delta-sync enabled Firestore projects when user clicks Refresh
+    if (firestoreProfiles.some((p) => p.enabled)) {
+      await runFirestoreSync({ forceFull: false, switchSource: false });
+    }
+  }, [
+    sourceKind,
+    runFirestoreSync,
+    fetchLiveBundle,
+    applyFetchResult,
+    applyFetchError,
+    firestoreProfiles,
+  ]);
 
   useEffect(() => {
     let cancelled = false;
@@ -282,9 +393,11 @@ export const App: React.FC = () => {
         ? SHOWCASE_FIXTURE_RUNS
         : sourceKind === 'local'
           ? localRuns
-          : liveRuns;
+          : sourceKind === 'firestore'
+            ? firestoreRuns
+            : liveRuns;
     return enrichRunsWithManifest(raw, manifest, DASHBOARD_CONFIG.skillPathAliases);
-  }, [sourceKind, liveRuns, localRuns, manifest]);
+  }, [sourceKind, liveRuns, firestoreRuns, localRuns, manifest]);
 
   const unfilteredAggregates = useMemo(
     () =>
@@ -336,6 +449,10 @@ export const App: React.FC = () => {
     [filteredRuns, manifest],
   );
 
+  const hasFirestoreWarnings = firestoreStatuses.some(
+    (s) => s.state === 'rules_blocked' || s.state === 'quota_exceeded' || s.state === 'error',
+  );
+
   return (
     <div className="rd-shell">
       <header className="rd-header">
@@ -359,6 +476,23 @@ export const App: React.FC = () => {
               onClick={() => setSourceKind('live')}
             >
               Live runs ({liveRuns.length})
+            </button>
+            <button
+              type="button"
+              className="rd-seg-btn"
+              aria-pressed={sourceKind === 'firestore'}
+              onClick={() => {
+                if (firestoreRuns.length > 0) {
+                  setSourceKind('firestore');
+                } else {
+                  setShowFirestorePanel(true);
+                  if (firestoreProfiles.some((p) => p.enabled)) {
+                    void runFirestoreSync({ forceFull: false, switchSource: true });
+                  }
+                }
+              }}
+            >
+              Firestore ({firestoreRuns.length})
             </button>
             <button
               type="button"
@@ -391,16 +525,25 @@ export const App: React.FC = () => {
           <button
             type="button"
             className="rd-btn"
+            aria-expanded={showFirestorePanel}
+            onClick={() => setShowFirestorePanel((prev) => !prev)}
+          >
+            Projects ({firestoreProfiles.length})
+          </button>
+          <button
+            type="button"
+            className="rd-btn"
             onClick={() => fileInputRef.current?.click()}
           >
             Load .jsonl / .json
           </button>
           <button
             type="button"
-            className="rd-btn"
+            className="rd-btn rd-btn-primary"
+            disabled={isSyncingFirestore}
             onClick={() => void handleRefresh()}
           >
-            Refresh
+            {isSyncingFirestore ? 'Syncing...' : 'Refresh'}
           </button>
         </div>
       </header>
@@ -408,7 +551,9 @@ export const App: React.FC = () => {
       <main>
         <div
           className={`rd-notice ${
-            parseErrors.length > 0 || fetchStatus === 'fallback' ? 'rd-notice-warn' : ''
+            parseErrors.length > 0 || fetchStatus === 'fallback' || hasFirestoreWarnings
+              ? 'rd-notice-warn'
+              : ''
           }`}
           role="status"
           aria-live="polite"
@@ -419,11 +564,27 @@ export const App: React.FC = () => {
               ? 'SYNTHETIC_SHOWCASE_DATASET'
               : sourceKind === 'local'
                 ? 'LOCAL_FILE_INSPECTION'
-                : fetchStatus === 'snapshot'
-                  ? 'LIVE_REPO_SNAPSHOT'
-                  : 'LIVE_REPO_RUNS'}
+                : sourceKind === 'firestore'
+                  ? 'MULTI_PROJECT_FIRESTORE'
+                  : fetchStatus === 'snapshot'
+                    ? 'LIVE_REPO_SNAPSHOT'
+                    : 'LIVE_REPO_RUNS'}
           </span>
         </div>
+
+        {showFirestorePanel && (
+          <FirestoreSourcesPanel
+            profiles={firestoreProfiles}
+            statuses={firestoreStatuses}
+            hubDefaults={DASHBOARD_CONFIG.firestoreHub}
+            isSyncing={isSyncingFirestore}
+            totalReadsUsed={firestoreReadsUsed}
+            onChangeProfiles={handleProfilesChange}
+            onSync={(opts) => void runFirestoreSync({ ...opts, switchSource: true })}
+            onClearCache={handleClearFirestoreCache}
+            onClose={() => setShowFirestorePanel(false)}
+          />
+        )}
 
         <KpiStrip aggregates={aggregates} />
 
