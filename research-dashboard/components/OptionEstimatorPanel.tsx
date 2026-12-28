@@ -9,7 +9,7 @@ import {
   comparePlanOptions,
   type OutputComplexityBand,
   type PlanOptionInput,
-} from '../../logger/tokenEstimator';
+} from '../lib/tokenEstimator';
 
 interface EditableOptionState {
   id: string;

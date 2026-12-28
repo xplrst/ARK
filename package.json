@@ -17,7 +17,7 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 3000",
     "build": "vite build && node -e \"require('fs').cpSync('assets/favicon','dist/assets/favicon',{recursive:true})\"",
-    "build:research": "npm --prefix research-dashboard run build",
+    "build:research": "ARK_OUT_DIR=../public/research VITE_ARK_GTM_ID=GTM-T7CPQ5S4 VITE_ARK_CANONICAL_URL=https://agentic-research-kit.web.app/research/ npm --prefix research-dashboard run build",
     "typecheck": "tsc --noEmit && npm --prefix research-dashboard run typecheck",
     "lint": "tsc --noEmit && npm --prefix research-dashboard run typecheck"
   },

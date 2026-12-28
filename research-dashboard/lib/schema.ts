@@ -9,7 +9,7 @@ import {
   computeTokenCostBreakdown,
   DEFAULT_PRICING_MODEL_ID,
   type CostBreakdownUsd,
-} from '../../logger/pricing';
+} from './pricing';
 
 export type { CostBreakdownUsd };
 

@@ -14,8 +14,8 @@ import {
   exportSummaryToLatex,
   exportSummaryToMarkdown,
 } from '../lib/parser';
-import { computeCalibrationErrorPct } from '../../logger/tokenEstimator';
-import { DEFAULT_PRICING_MODEL_ID } from '../../logger/pricing';
+import { computeCalibrationErrorPct } from '../lib/tokenEstimator';
+import { DEFAULT_PRICING_MODEL_ID } from '../lib/pricing';
 
 export interface RunInspectorFilters {
   project: string;
@@ -151,7 +151,7 @@ export const RunInspector: React.FC<RunInspectorProps> = ({
             <input
               type="search"
               className="rd-input"
-              placeholder="e.g. route_2, xplrst-design-md..."
+              placeholder="e.g. route_2, project-tag, skill..."
               value={filters.query}
               onChange={(e) => onFiltersChange({ ...filters, query: e.target.value })}
             />

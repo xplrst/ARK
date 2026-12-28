@@ -6,7 +6,7 @@
  * and CSV / Markdown / LaTeX manuscript exporters.
  */
 
-import { computeTokenCostBreakdown, DEFAULT_PRICING_MODEL_ID } from '../../logger/pricing';
+import { computeTokenCostBreakdown, DEFAULT_PRICING_MODEL_ID } from './pricing';
 import {
   coerceRoutingRunRecord,
   resolveSkillAlias,

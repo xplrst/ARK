@@ -1,15 +1,14 @@
 /**
- * [ARK CONFIG: agentic-research-kit/research-dashboard/config/dashboard.config.ts]
- * Single Configuration Source for mounting the standalone Agentic Research Kit (`ARK`) UI.
+ * [ARK CONFIG: research-dashboard/config/dashboard.config.ts]
+ * Single Configuration Source for the standalone, drag-and-drop Routing Observatory UI.
  *
  * Portability guide:
+ * - Zero parent-directory imports — works identically when dropped into any repository.
  * - Relative `./data/runs.jsonl` and `./data/skills-manifest.json` defaults work out of the box
- *   at `/research`, `/research/dashboard`, `/case-study`, or standalone host roots `/` with `base: './'`.
+ *   at `/research`, `/research/dashboard`, `/case-study`, or standalone root `/` with `base: './'`.
  * - Customize branding, host home link, project labels, and tier/architecture maps here OR at
  *   build time via `VITE_ARK_*` (with `VITE_RESEARCH_*` backward compatibility).
  */
-
-import { ARK_DASHBOARD_THEME_OVERRIDES } from '../../theme';
 
 export interface ResearchDashboardConfig {
   projectTitle: string;
@@ -27,9 +26,28 @@ export interface ResearchDashboardConfig {
   modeLabels: Record<string, string>;
   /** Friendly labels for multi-project `project_tag` values in filters and badges */
   projectLabels: Record<string, string>;
+  /** Optional path rename map merged before `skills-manifest.json` aliases */
   skillPathAliases: Record<string, string>;
+  /** Optional runtime CSS custom property overrides synced onto `:root` */
   themeOverrides?: Partial<Record<string, string>>;
 }
+
+/**
+ * Built-in M3 Dark Theme accent & typography overrides mirroring `styles/tokens.css`.
+ * Edit values here or override `--md-sys-color-*` in your host stylesheet.
+ */
+const DEFAULT_DASHBOARD_THEME_OVERRIDES: Partial<Record<string, string>> = {
+  '--md-sys-color-primary': '#a8c7fa',
+  '--md-sys-color-on-primary': '#062e6f',
+  '--md-sys-color-primary-container': '#0842a0',
+  '--md-sys-color-secondary': '#7fcfff',
+  '--md-sys-color-tertiary': '#6dd58c',
+  '--md-sys-color-success': '#6dd58c',
+  '--md-sys-color-warning': '#fdd663',
+  '--md-sys-color-error': '#f2b8b5',
+  '--font-sans': '"DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+  '--font-mono': '"JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace',
+};
 
 const metaEnv: Record<string, string | undefined> =
   typeof import.meta !== 'undefined'
@@ -47,13 +65,13 @@ export const DASHBOARD_CONFIG: ResearchDashboardConfig = {
   siteHomeUrl: metaEnv.VITE_ARK_HOME_URL ?? metaEnv.VITE_RESEARCH_HOME_URL ?? '/',
   siteHomeLabel:
     metaEnv.VITE_ARK_HOME_LABEL ?? metaEnv.VITE_RESEARCH_HOME_LABEL ?? '← Return to App',
-  basePath: metaEnv.VITE_ARK_BASE_PATH ?? metaEnv.VITE_RESEARCH_BASE_PATH ?? '/research/dashboard',
+  basePath: metaEnv.VITE_ARK_BASE_PATH ?? metaEnv.VITE_RESEARCH_BASE_PATH ?? '/research',
   dataUrl: metaEnv.VITE_ARK_DATA_URL ?? metaEnv.VITE_RESEARCH_DATA_URL ?? './data/runs.jsonl',
   manifestUrl:
     metaEnv.VITE_ARK_MANIFEST_URL ??
     metaEnv.VITE_RESEARCH_MANIFEST_URL ??
     './data/skills-manifest.json',
-  enableFixtureFallback: true,
+  enableFixtureFallback: metaEnv.VITE_ARK_FIXTURE_FALLBACK !== 'false',
   tierOrder: ['route_1', 'route_2', 'route_3'],
   tierLabels: {
     route_1: 'Route 1 · Fast Static',
@@ -73,92 +91,15 @@ export const DASHBOARD_CONFIG: ResearchDashboardConfig = {
     RESEARCH_EVAL_MODE: 'Empirical Ablation',
     DEFAULT_MODE: 'Standard Routing',
   },
-  projectLabels: {
-    'personal-site': 'Personal Site',
-    'xplrst-design-md': 'Design Token Studio (xplrst-design-md)',
-    'design-token-studio': 'Design Token Studio',
-  },
-  skillPathAliases: {
-    'skills/personal_site/spark-quota-guard/skill_firebase_spark_quota_guard.md':
-      'skills/landing-page/spark-quota-guard/SKILL.md',
-    'skills/personal_site/spark-quota-guard/SKILL.md':
-      'skills/landing-page/spark-quota-guard/SKILL.md',
-    'skills/project-page-tool/spark-quota-guard/SKILL.md':
-      'skills/landing-page/spark-quota-guard/SKILL.md',
-    'skills/personal_site/technical-recruiter-scannability/skill_technical_recruiter_scannability.md':
-      'skills/landing-page/technical-recruiter-scannability/SKILL.md',
-    'skills/personal_site/technical-recruiter-scannability/SKILL.md':
-      'skills/landing-page/technical-recruiter-scannability/SKILL.md',
-    'skills/project-page-tool/technical-recruiter-scannability/SKILL.md':
-      'skills/landing-page/technical-recruiter-scannability/SKILL.md',
-    'skills/personal_site/zero-error-nextjs-firebase-build/skill_zero_error_next_js_firebase_build.md':
-      'skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md',
-    'skills/personal_site/zero-error-nextjs-firebase-build/SKILL.md':
-      'skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md',
-    'skills/project-page-tool/zero-error-nextjs-firebase-build/SKILL.md':
-      'skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md',
-    'skills/personal_site/nextjs-static-export-hosting/SKILL.md':
-      'skills/landing-page/nextjs-static-export-hosting/SKILL.md',
-    'skills/project-page-tool/nextjs-static-export-hosting/SKILL.md':
-      'skills/landing-page/nextjs-static-export-hosting/SKILL.md',
-    'skills/personal_site/nextjs-dev-preview-origins/SKILL.md':
-      'skills/landing-page/nextjs-dev-preview-origins/SKILL.md',
-    'skills/project-page-tool/nextjs-dev-preview-origins/SKILL.md':
-      'skills/landing-page/nextjs-dev-preview-origins/SKILL.md',
-    'skills/personal_site/spa-to-static-route-architecture/SKILL.md':
-      'skills/landing-page/spa-to-static-route-architecture/SKILL.md',
-    'skills/personal_site/spa-to-static-route-architecture/skill_spa_to_static_route_architecture.md':
-      'skills/landing-page/spa-to-static-route-architecture/SKILL.md',
-    'skills/project-page-tool/spa-to-static-route-architecture/skill_spa_to_static_route_architecture.md':
-      'skills/landing-page/spa-to-static-route-architecture/SKILL.md',
-    'skills/project-page-tool/spa-to-static-route-architecture/SKILL.md':
-      'skills/landing-page/spa-to-static-route-architecture/SKILL.md',
-    'skills/personal_site/applied-ai-systems-case-study/SKILL.md':
-      'skills/landing-page/applied-ai-systems-case-study/SKILL.md',
-    'skills/project-page-tool/applied-ai-systems-case-study/SKILL.md':
-      'skills/landing-page/applied-ai-systems-case-study/SKILL.md',
-    'skills/personal_site/agent-routing-evals-architecture/SKILL.md':
-      'skills/landing-page/agent-routing-evals-architecture/SKILL.md',
-    'skills/project-page-tool/agent-routing-evals-architecture/SKILL.md':
-      'skills/landing-page/agent-routing-evals-architecture/SKILL.md',
-    'skills/personal_site/career-coach-narrative-framing/SKILL.md':
-      'skills/landing-page/career-coach-narrative-framing/SKILL.md',
-    'skills/project-page-tool/career-coach-narrative-framing/SKILL.md':
-      'skills/landing-page/career-coach-narrative-framing/SKILL.md',
-    'skills/personal_site/seo-geo-structured-data/SKILL.md':
-      'skills/landing-page/seo-geo-structured-data/SKILL.md',
-    'skills/project-page-tool/seo-geo-structured-data/SKILL.md':
-      'skills/landing-page/seo-geo-structured-data/SKILL.md',
-    'skills/personal_site/lighthouse-100/SKILL.md':
-      'skills/landing-page/lighthouse-100/SKILL.md',
-    'skills/project-page-tool/lighthouse-100/SKILL.md':
-      'skills/landing-page/lighthouse-100/SKILL.md',
-    'skills/personal_site/lighthouse-100-performance/SKILL.md':
-      'skills/landing-page/lighthouse-100-perf/SKILL.md',
-    'skills/project-page-tool/lighthouse-100-perf/SKILL.md':
-      'skills/landing-page/lighthouse-100-perf/SKILL.md',
-    'skills/personal_site/m3-theme-token-bridge/SKILL.md':
-      'skills/landing-page/m3-theme-token-bridge/SKILL.md',
-    'skills/project-page-tool/m3-theme-token-bridge/SKILL.md':
-      'skills/landing-page/m3-theme-token-bridge/SKILL.md',
-    'skills/project-page-tool/m3-design-md-token-bridge/SKILL.md':
-      'skills/landing-page/m3-design-md-token-bridge/SKILL.md',
-    'skills/project-page-tool/design-md-interpreter/SKILL.md':
-      'skills/landing-page/design-md-interpreter/SKILL.md',
-    'skills/personal_site/npm-dependency-hygiene/SKILL.md':
-      'skills/landing-page/npm-dependency-hygiene/SKILL.md',
-    'skills/project-page-tool/npm-dependency-hygiene/SKILL.md':
-      'skills/landing-page/npm-dependency-hygiene/SKILL.md',
-    'skills/copywriting/SKILL.md': 'skills/landing-page/copywriting/SKILL.md',
-    'skills/project-page-tool/copywriting/SKILL.md': 'skills/landing-page/copywriting/SKILL.md',
-    'skills/research-dashboard/SKILL.md': 'skills/ark/research-dashboard/SKILL.md',
-    'skills/telemetry-portability/SKILL.md': 'skills/ark/telemetry-portability/SKILL.md',
-    'skills/research/routing_ablation_analyzer/SKILL.md':
-      'skills/ark/routing_ablation_analyzer/SKILL.md',
-    'skills/research/skill_pruning_auditor/SKILL.md':
-      'skills/ark/skill_pruning_auditor/SKILL.md',
-    'skills/research/manuscript_table_synthesizer/SKILL.md':
-      'skills/ark/manuscript_table_synthesizer/SKILL.md',
-  },
-  themeOverrides: ARK_DASHBOARD_THEME_OVERRIDES,
+  /**
+   * Map raw `project_tag` values in `runs.jsonl` to display names, e.g.:
+   * { 'my-app': 'My App', 'docs-site': 'Docs Site' }
+   */
+  projectLabels: {},
+  /**
+   * Optional skill-path rename map for historical traces.
+   * When using `skills-manifest.json`, aliases in the manifest merge automatically.
+   */
+  skillPathAliases: {},
+  themeOverrides: DEFAULT_DASHBOARD_THEME_OVERRIDES,
 };

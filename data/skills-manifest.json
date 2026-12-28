@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-15T19:13:12.337Z",
+  "generated_at": "2026-12-28T18:09:30.329Z",
   "project_tag": "personal-site",
   "skill_count": 36,
   "aliases": {
@@ -58,7 +58,7 @@
       "chars": 3898,
       "token_weight": 1026,
       "sha256": "0a64e7c14ba0604358a83abb58e26f760096c5414f259903fb4c04113645b3ab",
-      "updated_at": "2026-12-15T19:12:36.874Z"
+      "updated_at": "2026-12-28T17:54:24.388Z"
     },
     {
       "skill_path": "skills/ark/manuscript_table_synthesizer/SKILL.md",
@@ -70,7 +70,7 @@
       "chars": 1914,
       "token_weight": 504,
       "sha256": "ac650c96c6ddd5b2ed33b8edc7d44353890072c25a7bdb3530e7ff5bc4c4abd9",
-      "updated_at": "2026-12-15T18:38:00.491Z"
+      "updated_at": "2026-12-28T17:54:24.368Z"
     },
     {
       "skill_path": "skills/ark/research-dashboard/SKILL.md",
@@ -82,7 +82,7 @@
       "chars": 10329,
       "token_weight": 2719,
       "sha256": "33d8bf20906f07b4f846bfe8b1c06ee32fe158d81e718279329221e1f7d99f3a",
-      "updated_at": "2026-12-15T18:38:00.477Z"
+      "updated_at": "2026-12-28T17:54:24.421Z"
     },
     {
       "skill_path": "skills/ark/routing_ablation_analyzer/SKILL.md",
@@ -94,7 +94,7 @@
       "chars": 2276,
       "token_weight": 599,
       "sha256": "3ee401d14591f1143d7f5966e4a788e8898f717f513e4c8f1edd8fa9fa633434",
-      "updated_at": "2026-12-15T18:38:00.452Z"
+      "updated_at": "2026-12-28T17:54:24.368Z"
     },
     {
       "skill_path": "skills/ark/skill_pruning_auditor/SKILL.md",
@@ -106,7 +106,7 @@
       "chars": 2162,
       "token_weight": 569,
       "sha256": "0667b41c03b1f44eefe930755c83241a546161f5f354ea5914315c345ac527ec",
-      "updated_at": "2026-12-15T18:38:00.480Z"
+      "updated_at": "2026-12-28T17:54:24.379Z"
     },
     {
       "skill_path": "skills/ark/telemetry-portability/SKILL.md",
@@ -118,7 +118,7 @@
       "chars": 8666,
       "token_weight": 2281,
       "sha256": "e5514554ef05d11808c6f4ce391fbdf91a5a9f4edbc34de63ea4e0646c352ee1",
-      "updated_at": "2026-12-15T18:38:00.499Z"
+      "updated_at": "2026-12-28T17:54:24.380Z"
     },
     {
       "skill_path": "skills/landing-page/a11y-interaction-craft/SKILL.md",
@@ -130,7 +130,7 @@
       "chars": 871,
       "token_weight": 230,
       "sha256": "724665f017a3e93d4881d3a04ce3df3c911fa84cdb07b6ff3d6405b468f96943",
-      "updated_at": "2026-12-15T18:38:00.486Z"
+      "updated_at": "2026-12-28T17:54:24.387Z"
     },
     {
       "skill_path": "skills/landing-page/agent-routing-evals-architecture/SKILL.md",
@@ -142,7 +142,7 @@
       "chars": 1140,
       "token_weight": 300,
       "sha256": "7713f8faaeb3b938cd0449e89c0e5675e62d215ba333f41cdde66b3e46865d4d",
-      "updated_at": "2026-12-15T18:38:00.461Z"
+      "updated_at": "2026-12-28T17:54:24.393Z"
     },
     {
       "skill_path": "skills/landing-page/api-gateway-contract-design/SKILL.md",
@@ -154,7 +154,7 @@
       "chars": 786,
       "token_weight": 207,
       "sha256": "ad9bf1cfb4a974c7e1c47c07f21a4347ce6cd26128fa993c2d0bfaad5b70a307",
-      "updated_at": "2026-12-15T18:38:00.448Z"
+      "updated_at": "2026-12-28T17:54:24.418Z"
     },
     {
       "skill_path": "skills/landing-page/applied-ai-systems-case-study/SKILL.md",
@@ -166,7 +166,7 @@
       "chars": 1462,
       "token_weight": 385,
       "sha256": "76e6e9f4faa1bd35ddaf698c6b6cffd4426bcf942e7eb69a4fd489d80d8ef3f9",
-      "updated_at": "2026-12-15T18:38:00.444Z"
+      "updated_at": "2026-12-28T17:54:24.381Z"
     },
     {
       "skill_path": "skills/landing-page/applied-ai-ux-guardrails/SKILL.md",
@@ -178,7 +178,7 @@
       "chars": 920,
       "token_weight": 243,
       "sha256": "c28fab07e3b3baac7aeba47db47b677a41d3dd9e37051e9eabad1f6cec0b17cb",
-      "updated_at": "2026-12-15T18:38:00.488Z"
+      "updated_at": "2026-12-28T17:54:24.399Z"
     },
     {
       "skill_path": "skills/landing-page/auth-entitlement-enforcer/SKILL.md",
@@ -190,7 +190,7 @@
       "chars": 856,
       "token_weight": 226,
       "sha256": "3b44187abb40813f0202dab81ef2c8832a98ed82fb600f03f06e8b8a58bd1a8e",
-      "updated_at": "2026-12-15T18:38:00.474Z"
+      "updated_at": "2026-12-28T17:54:24.385Z"
     },
     {
       "skill_path": "skills/landing-page/career-coach-narrative-framing/SKILL.md",
@@ -202,7 +202,7 @@
       "chars": 1189,
       "token_weight": 313,
       "sha256": "bf4b0b6ad5f5feb700a8b13af1c004e5c5b48e8c82c909b8c8feb83b18bbaa7c",
-      "updated_at": "2026-12-15T18:38:00.449Z"
+      "updated_at": "2026-12-28T17:54:24.379Z"
     },
     {
       "skill_path": "skills/landing-page/copywriting/SKILL.md",
@@ -214,7 +214,7 @@
       "chars": 7212,
       "token_weight": 1898,
       "sha256": "83ed17d2db926ef1e9f4486a38f9c2fb4cf84aa0160ab64335fc80cf660c7826",
-      "updated_at": "2026-12-15T18:38:00.476Z"
+      "updated_at": "2026-12-28T17:54:24.365Z"
     },
     {
       "skill_path": "skills/landing-page/design-md-interpreter/SKILL.md",
@@ -226,7 +226,7 @@
       "chars": 1811,
       "token_weight": 477,
       "sha256": "6f1346354ba69d14a9a2513fefb9fdcc4fbc1ce81a44d5e7cd414bb36aebf575",
-      "updated_at": "2026-12-15T18:38:00.448Z"
+      "updated_at": "2026-12-28T17:54:24.409Z"
     },
     {
       "skill_path": "skills/landing-page/firebase-auth-rules-enforcer/SKILL.md",
@@ -238,7 +238,7 @@
       "chars": 1177,
       "token_weight": 310,
       "sha256": "a023c65d347afd69cb814f04feffce8110038b3abde966ecad7535ef755e1516",
-      "updated_at": "2026-12-15T18:38:00.472Z"
+      "updated_at": "2026-12-28T17:54:24.417Z"
     },
     {
       "skill_path": "skills/landing-page/firestore-schema-optimizer/SKILL.md",
@@ -250,7 +250,7 @@
       "chars": 889,
       "token_weight": 234,
       "sha256": "252eb554f6a03d827beea95c923268d6d01d72dcf37293c9685658670ed5f193",
-      "updated_at": "2026-12-15T18:38:00.432Z"
+      "updated_at": "2026-12-28T17:54:24.383Z"
     },
     {
       "skill_path": "skills/landing-page/lighthouse-100-perf/SKILL.md",
@@ -262,7 +262,7 @@
       "chars": 922,
       "token_weight": 243,
       "sha256": "c6f44b3d1acc4afae9a01482643755ee93ffea6e0f32fa8e689db796f673b8dd",
-      "updated_at": "2026-12-15T19:00:40.143Z"
+      "updated_at": "2026-12-28T17:54:24.384Z"
     },
     {
       "skill_path": "skills/landing-page/lighthouse-100/SKILL.md",
@@ -274,7 +274,7 @@
       "chars": 1371,
       "token_weight": 361,
       "sha256": "dd48d5704eeeafef043682f1777fcdfa7b1eb23eb0b606abadaffeaefaf4b3ec",
-      "updated_at": "2026-12-15T19:12:35.872Z"
+      "updated_at": "2026-12-28T17:54:24.390Z"
     },
     {
       "skill_path": "skills/landing-page/m3-design-md-token-bridge/SKILL.md",
@@ -286,7 +286,7 @@
       "chars": 1839,
       "token_weight": 484,
       "sha256": "340664efd87493350c8bf574844621bd8e345fe59a999471454b7be539f67ae4",
-      "updated_at": "2026-12-15T18:38:00.442Z"
+      "updated_at": "2026-12-28T17:54:24.418Z"
     },
     {
       "skill_path": "skills/landing-page/m3-theme-token-bridge/SKILL.md",
@@ -298,7 +298,7 @@
       "chars": 1748,
       "token_weight": 460,
       "sha256": "cdc0d7baf2c57225f70b4d499efc27394d57e8a1942420fc1aa63eb975f53c0b",
-      "updated_at": "2026-12-15T18:38:00.465Z"
+      "updated_at": "2026-12-28T17:54:24.368Z"
     },
     {
       "skill_path": "skills/landing-page/mcp-integration-architect/SKILL.md",
@@ -310,7 +310,7 @@
       "chars": 891,
       "token_weight": 235,
       "sha256": "75c843094864b2d204778e09fa854e2b16afe63265b57263a599282de58688bd",
-      "updated_at": "2026-12-15T18:38:00.436Z"
+      "updated_at": "2026-12-28T17:54:24.382Z"
     },
     {
       "skill_path": "skills/landing-page/nextjs-dev-preview-origins/SKILL.md",
@@ -322,7 +322,7 @@
       "chars": 2932,
       "token_weight": 772,
       "sha256": "c2aeb067808f9f4a5139648177f3c840acb534e5ed38aa546678e6867b65ff44",
-      "updated_at": "2026-12-15T18:38:00.435Z"
+      "updated_at": "2026-12-28T17:54:24.369Z"
     },
     {
       "skill_path": "skills/landing-page/nextjs-static-export-hosting/SKILL.md",
@@ -334,7 +334,7 @@
       "chars": 2214,
       "token_weight": 583,
       "sha256": "54a7b1eba17046d3e188c0beb5bc94cfb69ea163df1d14d6480ddfd35ca90df6",
-      "updated_at": "2026-12-15T18:38:00.456Z"
+      "updated_at": "2026-12-28T17:54:24.393Z"
     },
     {
       "skill_path": "skills/landing-page/npm-dependency-hygiene/SKILL.md",
@@ -346,7 +346,7 @@
       "chars": 1235,
       "token_weight": 325,
       "sha256": "d663fa5875e43db80a7ada43043fd29abd32dfe66a681531517cc1ebeadbb9d1",
-      "updated_at": "2026-12-15T18:38:08.181Z"
+      "updated_at": "2026-12-28T17:54:24.386Z"
     },
     {
       "skill_path": "skills/landing-page/npm-package-maintainability/SKILL.md",
@@ -358,7 +358,7 @@
       "chars": 2471,
       "token_weight": 651,
       "sha256": "2f7a3814c62eee08519c74a9f8d03d28f1d1f0e506f6d962fd9908d36cbd0ce3",
-      "updated_at": "2026-12-15T18:38:08.556Z"
+      "updated_at": "2026-12-28T17:54:24.402Z"
     },
     {
       "skill_path": "skills/landing-page/resilient-integration-ops/SKILL.md",
@@ -370,7 +370,7 @@
       "chars": 880,
       "token_weight": 232,
       "sha256": "6793f99ee0bf5f2f83412fdd0472ee1c5f90573943397e935350a892b4e2f05a",
-      "updated_at": "2026-12-15T18:38:00.450Z"
+      "updated_at": "2026-12-28T17:54:24.369Z"
     },
     {
       "skill_path": "skills/landing-page/seo-geo-first-principles/SKILL.md",
@@ -382,7 +382,7 @@
       "chars": 1091,
       "token_weight": 288,
       "sha256": "fdf193c1fb1fe37fa96e54f179674c86157beaa8cf927204abb52a8eac545158",
-      "updated_at": "2026-12-15T19:00:36.342Z"
+      "updated_at": "2026-12-28T17:54:24.386Z"
     },
     {
       "skill_path": "skills/landing-page/seo-geo-structured-data/SKILL.md",
@@ -394,7 +394,7 @@
       "chars": 2018,
       "token_weight": 532,
       "sha256": "a241f4a2a333064380878455a2d5f9ea386c07e78fc655d9a54942092ca5130b",
-      "updated_at": "2026-12-15T19:12:33.817Z"
+      "updated_at": "2026-12-28T17:54:24.376Z"
     },
     {
       "skill_path": "skills/landing-page/spa-to-scale-react/SKILL.md",
@@ -406,7 +406,7 @@
       "chars": 1073,
       "token_weight": 283,
       "sha256": "0ee1ace9c59da760f8c178981677281371cb4422338a4150789dd3b26d49fa9c",
-      "updated_at": "2026-12-15T18:38:00.447Z"
+      "updated_at": "2026-12-28T17:54:24.384Z"
     },
     {
       "skill_path": "skills/landing-page/spa-to-static-route-architecture/SKILL.md",
@@ -418,7 +418,7 @@
       "chars": 1404,
       "token_weight": 370,
       "sha256": "4cd0a544e54e83ee653715f0f7939113815f94980aa7a2403cd016946bb89b9e",
-      "updated_at": "2026-12-15T18:38:00.473Z"
+      "updated_at": "2026-12-28T17:54:24.378Z"
     },
     {
       "skill_path": "skills/landing-page/spark-quota-guard/SKILL.md",
@@ -430,7 +430,7 @@
       "chars": 1304,
       "token_weight": 344,
       "sha256": "6cceeb7556a065d5f03af68686bd70132b8bd151ee90abe4de9f5c9f4097ccbc",
-      "updated_at": "2026-12-15T18:38:00.443Z"
+      "updated_at": "2026-12-28T17:54:24.404Z"
     },
     {
       "skill_path": "skills/landing-page/technical-recruiter-scannability/SKILL.md",
@@ -442,7 +442,7 @@
       "chars": 1104,
       "token_weight": 291,
       "sha256": "0bb98b5766bca60dbbb87f3bbcb832f93b810d7961fc7cea0334d2f5c7c1679d",
-      "updated_at": "2026-12-15T18:38:00.495Z"
+      "updated_at": "2026-12-28T17:54:24.368Z"
     },
     {
       "skill_path": "skills/landing-page/ux-journey-architect/SKILL.md",
@@ -454,7 +454,7 @@
       "chars": 928,
       "token_weight": 245,
       "sha256": "0cd550dca9345f4797393eb03cf8160b33469decb9849cd0ee467723bcb81101",
-      "updated_at": "2026-12-15T18:38:00.483Z"
+      "updated_at": "2026-12-28T17:54:24.397Z"
     },
     {
       "skill_path": "skills/landing-page/zero-error-nextjs-firebase-build/SKILL.md",
@@ -466,7 +466,7 @@
       "chars": 2209,
       "token_weight": 582,
       "sha256": "16ae7ec570dd79c7d73626c4889f2f5a8b009e1798cb975148d5c40dcffecdba",
-      "updated_at": "2026-12-15T19:00:49.993Z"
+      "updated_at": "2026-12-28T17:54:24.397Z"
     },
     {
       "skill_path": "skills/landing-page/zero-error-react-firebase-build/SKILL.md",
@@ -478,7 +478,7 @@
       "chars": 2554,
       "token_weight": 673,
       "sha256": "faacec84f26653e3309b8227045c355b719ad161783be26407bff7aedabbb44a",
-      "updated_at": "2026-12-15T19:12:34.703Z"
+      "updated_at": "2026-12-28T17:54:24.409Z"
     }
   ]
 }
