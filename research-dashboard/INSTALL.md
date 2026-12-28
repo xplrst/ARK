@@ -194,6 +194,8 @@ Deploy `research-dashboard/dist/` directly to Firebase Hosting, Netlify, Vercel,
 
 `research-dashboard` includes a built-in, zero-dependency Firestore REST v1 adapter (`lib/firestoreAdapter.ts`) that stays Spark Plan safe: **1 metadata read per unchanged project on Refresh**, bounded `limit: 250` delta queries (`updated_at > cursor`), zero polling, and zero live listeners.
 
+> **Spark Plan Prerequisite (Avoid CLI HTTP `403` Billing Error):** If a Firebase project does not yet have a `(default)` Firestore database, running `firebase deploy --only firestore` attempts to auto-create it via the billing-gated `databases.create` Admin API (`HTTP Error: 403, This API method requires billing to be enabled`). Initialize it once for free in the **Firebase Console**: **Build → Firestore Database → Create database → Standard edition → Database ID: `(default)` → choose location → Production mode → Create**. Once created, `firebase deploy --only firestore` (or `firebase deploy --only firestore:rules`) succeeds on Spark with zero billing enabled. Keep `databaseId` blank/`(default)` — custom named databases require Blaze.
+
 ### Topology 1 — Direct Project DB (`direct`, Default)
 
 Add these read-only rules to each satellite project's `firestore.rules` (only for sanitized `prompt_hash` telemetry — never raw prompts or PII):

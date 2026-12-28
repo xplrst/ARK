@@ -2933,5 +2933,84 @@
       "triggered": false
     },
     "latency_ms": null
+  },
+  {
+    "schema_version": "1.0",
+    "run_id": "trace_20261228_spark_403_audit_35",
+    "timestamp": "2026-12-28T18:41:53.442Z",
+    "mode": "CODE_AND_ARCHITECTURE_MODE",
+    "architecture": "skill_md",
+    "route_tier": "route_1",
+    "model_id": "gemini-2.5-flash",
+    "selected_persona": "Integrations_Firebase_Architect",
+    "selected_skill_path": "skills/landing-page/spark-quota-guard/SKILL.md",
+    "experiment_cohort": "routing_ablation_v1",
+    "project_tag": "personal-site",
+    "prompt_hash": "650dee90670a19b2f6095bff6a9f889d3f559b20c233262916e1983c9f93f774",
+    "candidates_evaluated": [
+      {
+        "kind": "persona",
+        "name": "Integrations_Firebase_Architect",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Security_Quality_Guard",
+        "match_score": 0.95,
+        "selected": true
+      },
+      {
+        "kind": "persona",
+        "name": "Research_Assistant",
+        "match_score": 0.12,
+        "selected": false,
+        "rejection_reason": "Firebase CLI 403 root-cause review and Spark compliance check only"
+      },
+      {
+        "kind": "skill",
+        "name": "skills/landing-page/spark-quota-guard/SKILL.md",
+        "skill_path": "skills/landing-page/spark-quota-guard/SKILL.md",
+        "token_weight": 344,
+        "skill_sha256": "6cceeb7556a0",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/ark/documentation-changelog-maintainer/SKILL.md",
+        "skill_path": "skills/ark/documentation-changelog-maintainer/SKILL.md",
+        "token_weight": 1026,
+        "skill_sha256": "0a64e7c14ba0",
+        "match_score": 0.96,
+        "selected": true
+      },
+      {
+        "kind": "skill",
+        "name": "skills/ark/manuscript_table_synthesizer/SKILL.md",
+        "skill_path": "skills/ark/manuscript_table_synthesizer/SKILL.md",
+        "token_weight": 504,
+        "skill_sha256": "ac650c96c6dd",
+        "match_score": 0.21,
+        "selected": false,
+        "rejection_reason": "No manuscript table export requested"
+      }
+    ],
+    "tokens": {
+      "input": null,
+      "output": null,
+      "thoughts": null,
+      "cached": null,
+      "total": null,
+      "cost_usd": null,
+      "estimated_cost_usd": null,
+      "pre_flight_estimate": 2770,
+      "telemetry_status": "pending"
+    },
+    "kill_switch": {
+      "enabled": true,
+      "triggered": false
+    },
+    "latency_ms": null
   }
 ]
