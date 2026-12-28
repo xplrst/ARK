@@ -15,7 +15,7 @@
  *   node scripts/export-to-firestore.mjs --topology direct
  *   node scripts/export-to-firestore.mjs --topology hub --project personal-site
  *   FIRESTORE_ACCESS_TOKEN="$(gcloud auth print-access-token)" \
- *     node scripts/export-to-firestore.mjs --topology direct --project-id agentic-research-kit --upload
+ *     node scripts/export-to-firestore.mjs --topology direct --project-id agentic-research-kit --database-id default --upload
  */
 
 import crypto from 'node:crypto';

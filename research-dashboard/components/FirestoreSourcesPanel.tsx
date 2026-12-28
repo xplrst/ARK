@@ -393,6 +393,16 @@ export const FirestoreSourcesPanel: React.FC<FirestoreSourcesPanelProps> = ({
           </button>
         </div>
 
+        {databaseId.trim() && databaseId.trim() !== '(default)' && (
+          <p
+            role="note"
+            style={{ margin: '8px 0 0', fontSize: '0.78rem', color: 'var(--md-sys-color-tertiary)' }}
+          >
+            Spark Tier allows only 1 database per project. Custom IDs (including Enterprise&apos;s{' '}
+            <code>default</code> without parentheses) must match the exact ID shown in Firebase
+            Console.
+          </p>
+        )}
         {formError && (
           <p
             role="alert"
@@ -403,7 +413,7 @@ export const FirestoreSourcesPanel: React.FC<FirestoreSourcesPanelProps> = ({
         )}
         <p className="rd-kpi-sub" style={{ margin: '8px 0 0', fontSize: '0.75rem' }}>
           Profiles save locally in browser storage only. Never enter service-account private keys or
-          admin secrets here—read-only security rules protect your database.
+          admin secrets here—read-only security rules protect your single Spark database.
         </p>
       </form>
     </section>
